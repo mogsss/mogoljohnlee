@@ -205,9 +205,6 @@ function Site() {
         <Link className="footer-name" to="/">
           John Lee Mogol<span>.</span>
         </Link>
-        <p>
-          © {new Date().getFullYear()} · Built with care, in the Philippines.
-        </p>
         <a href="https://github.com/mogsss" target="_blank" rel="noreferrer">
           GitHub <Github size={16} />
         </a>
