@@ -175,7 +175,7 @@ function Site() {
               to="/contact"
               onClick={() => setMenuOpen(false)}
             >
-              Slide into DMs <ArrowUpRight size={16} />
+              Let's talk<ArrowUpRight size={16} />
             </NavLink>
           </nav>
         </div>
