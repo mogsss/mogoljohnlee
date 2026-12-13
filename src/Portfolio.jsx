@@ -31,7 +31,7 @@ import hack4govGroupPhoto from "./assets/hack4gov-event-group.jpg";
 import hack4govTeamPhoto from "./assets/hack4gov-team.jpg";
 
 const github = "https://github.com/mogsss";
-const facebook = "https://www.facebook.com/mogstechjohnlee";
+const facebook = "https://www.facebook.com/ugh.mogs/";
 const technologies = [
   "React",
   "React Native",

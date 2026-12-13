@@ -205,7 +205,7 @@ test("direct routes and the not-found page remain navigable", async ({
   await expect(page).toHaveTitle(/Let’s Talk/);
   await expect(
     page.getByRole("link", { name: "Start a conversation" }),
-  ).toHaveAttribute("href", "https://www.facebook.com/mogstechjohnlee");
+  ).toHaveAttribute("href", "https://www.facebook.com/ugh.mogs/");
   await page.goto("does-not-exist");
   await expect(
     page.getByRole("heading", { name: /A little off track/ }),
