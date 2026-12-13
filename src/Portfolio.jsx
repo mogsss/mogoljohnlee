@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowDown,
@@ -8,6 +8,7 @@ import {
   Code2,
   Database,
   Facebook,
+  FolderCode,
   GitBranch,
   Github,
   MapPin,
@@ -15,6 +16,8 @@ import {
   Package,
   Smartphone,
   Trophy,
+  UserRound,
+  Wrench,
   X,
   Zap,
 } from "lucide-react";
@@ -42,10 +45,14 @@ const technologies = [
   "Tailwind CSS",
 ];
 
-function Eyebrow({ children, number }) {
+function Eyebrow({ children, icon }) {
   return (
     <p className="eyebrow">
-      {number && <span className="section-number">{number} /</span>}
+      {icon && (
+        <span className="section-icon" aria-hidden="true">
+          {icon}
+        </span>
+      )}
       {children}
     </p>
   );
@@ -219,7 +226,9 @@ function ProjectSection({ preview = false }) {
       <div className="container">
         <div className="section-heading">
           <div>
-            <Eyebrow number="01">SELECTED PROJECTS</Eyebrow>
+            <Eyebrow icon={<FolderCode size={15} strokeWidth={1.7} />}>
+              SELECTED PROJECTS
+            </Eyebrow>
             <h2>
               Ideas turned into
               <br />
@@ -372,7 +381,9 @@ function Skills() {
       <div className="container">
         <div className="section-heading">
           <div>
-            <Eyebrow number="02">WHAT I BRING</Eyebrow>
+            <Eyebrow icon={<Wrench size={15} strokeWidth={1.7} />}>
+              WHAT I BRING
+            </Eyebrow>
             <h2>
               A practical toolkit.
               <br />
@@ -385,12 +396,9 @@ function Skills() {
           </p>
         </div>
         <div className="service-grid">
-          {services.map(({ icon, title, text, stack }, index) => (
+          {services.map(({ icon, title, text, stack }) => (
             <article className="service" key={title}>
-              <div className="service-top">
-                {icon}
-                <span>0{index + 1}</span>
-              </div>
+              <div className="service-top">{icon}</div>
               <h3>{title}</h3>
               <p>{text}</p>
               <small>{stack}</small>
@@ -451,7 +459,9 @@ function AboutSection({ full = false }) {
           </div>
         </div>
         <div className="about-copy">
-          <Eyebrow number="03">THE PERSON BEHIND THE CODE</Eyebrow>
+          <Eyebrow icon={<UserRound size={15} strokeWidth={1.7} />}>
+            THE PERSON BEHIND THE CODE
+          </Eyebrow>
           <Heading className="about-heading">
             Hi, I’m John Lee.
             <br />
@@ -755,7 +765,9 @@ function ContactSection({ full = false }) {
       className={`contact-section section-pad ${full ? "contact-full" : ""}`}
     >
       <div className="container">
-        <Eyebrow number="04">LET’S CONNECT</Eyebrow>
+        <Eyebrow icon={<MessageCircle size={15} strokeWidth={1.7} />}>
+          LET’S CONNECT
+        </Eyebrow>
         <div className="contact-grid">
           <div>
             <Heading className="contact-heading">
@@ -818,9 +830,7 @@ export function Home() {
     <>
       <section className="hero container">
         <div className="hero-copy">
-          <div className="intro-label">
-            <span className="status-dot" /> WEB & MOBILE DEVELOPER
-          </div>
+          <div className="intro-label">WEB & MOBILE DEVELOPER</div>
           <h1>
             Building digital
             <br />
@@ -866,7 +876,7 @@ export function Home() {
         <div className="hero-portrait">
           <div className="portrait-top">
             <span>MEET THE DEVELOPER</span>
-            <span>01 — JL</span>
+            <UserRound size={15} strokeWidth={1.7} aria-hidden="true" />
           </div>
           <div className="portrait-frame">
             <img

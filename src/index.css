@@ -49,7 +49,7 @@
   height: 44px;
   flex-shrink: 0;
   color: var(--mint);
-  background: var(--accent-soft);
+  background: transparent;
 }
 .theme-toggle:hover {
   border-color: var(--mint);
@@ -499,10 +499,10 @@ h3 {
 .eyebrow {
   margin-bottom: 22px;
 }
-.section-number {
-  color: var(--muted);
-  font-weight: 400;
-  margin-right: 5px;
+.section-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 h2,
 .about-heading {
@@ -1573,11 +1573,11 @@ h2,
     border-radius: 8px;
     flex-shrink: 0;
     color: var(--mint);
-    background: var(--accent-soft);
+    background: transparent;
   }
   .menu-toggle[aria-expanded="true"] {
     border-color: var(--mint);
-    background: var(--accent-soft);
+    background: transparent;
   }
   .navigation-backdrop {
     display: block;
