@@ -21,7 +21,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import profile from "./assets/john-lee.jpg";
+import profile from "./assets/john-lee-cutout.png";
 import appHome from "./assets/diskartech-home.jpg";
 import schedule from "./assets/diskartech-schedule.png";
 import { projects } from "./projects";
@@ -451,7 +451,7 @@ function AboutSection({ full = false }) {
         <div className="about-photo">
           <img
             src={profile}
-            alt="John Lee Mogol outdoors in a black shirt"
+            alt="John Lee Mogol in a black shirt"
             loading="lazy"
           />
           <div className="photo-caption">
@@ -881,17 +881,11 @@ export function Home() {
           <div className="portrait-frame">
             <img
               src={profile}
-              alt="Portrait of John Lee Mogol outdoors"
+              alt="Portrait of John Lee Mogol"
               fetchPriority="high"
-              width="960"
-              height="1280"
+              width="1133"
+              height="1388"
             />
-            <div className="portrait-overlay" />
-            <div className="portrait-name">
-              <span>JOHN LEE MOGOL</span>
-              <small>Code with intention. Build with care.</small>
-            </div>
-            <span className="portrait-mark">↗</span>
           </div>
           <div className="portrait-bottom">
             <span>DEVELOPING IDEAS INTO SOMETHING REAL.</span>

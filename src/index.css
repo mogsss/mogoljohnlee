@@ -374,23 +374,14 @@ h3 {
 .portrait-frame {
   height: 455px;
   position: relative;
-  border-radius: 110px 5px 5px 5px;
   overflow: hidden;
-  background: #283f55;
+  background: transparent;
 }
 .portrait-frame > img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 75%;
-  transform: scale(1.18);
-  transform-origin: 50% 75%;
-  filter: saturate(0.8);
-}
-.portrait-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 50%, #0d1925df);
+  object-fit: contain;
+  object-position: center bottom;
 }
 .portrait-name {
   position: absolute;
@@ -958,28 +949,19 @@ h2,
 .about-photo > img {
   width: 100%;
   height: 420px;
-  object-fit: cover;
-  object-position: 50% 75%;
-  transform: scale(1.18);
-  transform-origin: 50% 75%;
-  filter: saturate(0.8);
+  object-fit: contain;
+  object-position: center bottom;
 }
 .photo-caption {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
-  background: #10171fe6;
-  padding: 16px;
+  justify-content: center;
+  padding: 18px 0 0;
   display: flex;
   gap: 10px;
   font-size: 10px;
-  color: #d1ddd8;
-  backdrop-filter: blur(10px);
-  border: 1px solid #ffffff1a;
+  color: var(--muted);
 }
 .photo-caption svg {
-  color: #91bcf5;
+  color: var(--mint);
 }
 .about-copy .about-heading {
   margin-bottom: 25px;
@@ -1695,7 +1677,7 @@ h2,
     border-top-left-radius: 95px;
   }
   .portrait-frame img {
-    object-position: 50% 75%;
+    object-position: center bottom;
   }
   .hero-bottom {
     margin-top: 0;
