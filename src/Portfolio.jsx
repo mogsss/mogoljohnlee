@@ -21,7 +21,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import profile from "./assets/john-lee-cutout.png";
+import profile from "./assets/john-lee-cutout-v2.png";
 import appHome from "./assets/diskartech-home.jpg";
 import schedule from "./assets/diskartech-schedule.png";
 import { projects } from "./projects";
@@ -883,8 +883,8 @@ export function Home() {
               src={profile}
               alt="Portrait of John Lee Mogol"
               fetchPriority="high"
-              width="1133"
-              height="1388"
+              width="1127"
+              height="1396"
             />
             <div className="portrait-badge">
               <Code2 size={21} strokeWidth={1.7} aria-hidden="true" />
