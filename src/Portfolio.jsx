@@ -32,7 +32,7 @@ import hack4govCertificate from "./assets/hack4gov-certificate.jpg";
 import aiAwardPhoto from "./assets/ai-innovation-second-place.jpg";
 import aiTeamPhoto from "./assets/ai-innovation-team.jpg";
 import hack4govGroupPhoto from "./assets/hack4gov-event-group.jpg";
-import hack4govTeamPhoto from "./assets/hack4gov-team.jpg";
+import hack4govCompetitionCover from "./assets/hack4gov-competition-cover.png";
 import ojtCover from "./assets/ojt-camera-cover.jpg";
 import ojtCamera from "./assets/ojt-camera-side.jpg";
 import ojtLab from "./assets/ojt-computer-lab.jpg";
@@ -499,7 +499,7 @@ function AboutSection({ full = false }) {
   return (
     <section className="about-section section-pad">
       <div className="container about-grid">
-        <div className="about-photo">
+        <div className="about-photo" tabIndex={0}>
           <img
             src={profile}
             alt="John Lee Mogol in a black shirt"
@@ -590,10 +590,10 @@ function AchievementsSection() {
       description:
         "Our team earned second place in the Hack4Gov MIMAROPA competition, among 12 participants.",
       image: hack4govCertificate,
-      cover: hack4govTeamPhoto,
+      cover: hack4govCompetitionCover,
       coverAlt:
-        "Four team members beside the Hack4Gov MIMAROPA Cyber Challenge 2026 event banner",
-      coverLabel: "Hack4Gov MIMAROPA · Team photo",
+        "John Lee and teammates working at laptops during the Hack4Gov MIMAROPA competition",
+      coverLabel: "Hack4Gov MIMAROPA · In competition",
       photos: [
         {
           image: hack4govGroupPhoto,
@@ -1123,7 +1123,7 @@ export function Home() {
             <span>MEET THE DEVELOPER</span>
             <UserRound size={15} strokeWidth={1.7} aria-hidden="true" />
           </div>
-          <div className="portrait-frame">
+          <div className="portrait-frame" tabIndex={0}>
             <img
               src={profile}
               alt="Portrait of John Lee Mogol"

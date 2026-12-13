@@ -401,3 +401,37 @@ test("DICT OJT cover toggles color on touch without overflowing the mobile scree
     await context.close();
   }
 });
+
+test("portfolio photos reveal their color on hover and keyboard focus", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const checkReveal = async (container) => {
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => document.activeElement?.blur());
+    await container.scrollIntoViewIfNeeded();
+    const image = container.locator("img").first();
+    await image.evaluate((image) => image.decode());
+    await expect(image).toHaveCSS("filter", "grayscale(1)");
+    await container.hover();
+    await expect(image).toHaveCSS("filter", "grayscale(0)");
+    await page.mouse.move(0, 0);
+    await container.focus();
+    await expect(image).toHaveCSS("filter", "grayscale(0)");
+  };
+  await checkReveal(page.locator(".portrait-frame"));
+  await page.goto("about");
+  await checkReveal(page.locator(".about-photo"));
+  await checkReveal(page.locator(".achievement-photo").first());
+  const hackCover = page.getByRole("link", {
+    name: "View Hack4Gov MIMAROPA event photo (opens in a new tab)",
+    exact: true,
+  });
+  await expect(hackCover.locator("img")).toHaveAttribute(
+    "src",
+    /hack4gov-competition-cover/,
+  );
+  await checkReveal(hackCover);
+  await checkReveal(page.locator(".achievement-gallery a").first());
+  await checkReveal(page.locator(".ojt-gallery a").first());
+});
