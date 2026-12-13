@@ -39,3 +39,5 @@ npm run deploy
 ```
 
 The deployment script builds the site and publishes `dist` to the `gh-pages` branch. GitHub Pages serves it at `https://mogsss.github.io/mogoljohnlee/`. The Vite base path and BrowserRouter basename match this repository. `public/404.html` restores direct page URLs through a same-origin redirect.
+
+Publishing uses `--add` to retain older hashed assets for visitors with an earlier page still open. The direct-page redirect requests a fresh app shell before restoring the requested URL. Keep `public/assets/hack4gov-team-C1_5iD0i.jpg` available for previously cached pages.

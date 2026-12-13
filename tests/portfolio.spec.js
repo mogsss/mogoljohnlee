@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 
 test("home renders its portrait and featured work without runtime errors", async ({
@@ -434,4 +435,29 @@ test("portfolio photos reveal their color on hover and keyboard focus", async ({
   await checkReveal(hackCover);
   await checkReveal(page.locator(".achievement-gallery a").first());
   await checkReveal(page.locator(".ojt-gallery a").first());
+});
+
+test("direct About fallback fetches a fresh app shell and legacy cover URLs stay available", async ({
+  page,
+  request,
+}) => {
+  const fallback = await readFile("public/404.html", "utf8");
+  const rootRequests = [];
+  page.on("request", (request) => {
+    if (request.isNavigationRequest()) rootRequests.push(request.url());
+  });
+  await page.route("**/mogoljohnlee/about?source=fallback", (route) =>
+    route.fulfill({ status: 404, contentType: "text/html", body: fallback }),
+  );
+  await page.goto("about?source=fallback#ojt");
+  await expect(
+    page.getByRole("heading", { name: "DICT Oriental Mindoro", exact: true }),
+  ).toBeAttached();
+  await expect(page).toHaveURL(/about\?source=fallback#ojt$/);
+  expect(
+    rootRequests.some((url) => /\/mogoljohnlee\/\?refresh=\d+/.test(url)),
+  ).toBe(true);
+  const legacyCover = await request.get("assets/hack4gov-team-C1_5iD0i.jpg");
+  expect(legacyCover.ok()).toBe(true);
+  expect(legacyCover.headers()["content-type"]).toContain("image/jpeg");
 });
