@@ -175,7 +175,7 @@ function Site() {
               to="/contact"
               onClick={() => setMenuOpen(false)}
             >
-              Let’s talk <ArrowUpRight size={16} />
+              Let’s talk each other <ArrowUpRight size={16} />
             </NavLink>
           </nav>
         </div>
