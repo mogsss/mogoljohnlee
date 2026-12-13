@@ -6,17 +6,17 @@
   background: var(--bg);
   font-synthesis: none;
   color-scheme: dark;
-  --text: #f0f2f3;
+  --text: #eef3fa;
   --bg: #10171f;
   --surface: #141e28;
   --section: #121c26;
   --header: #10171ff2;
-  --accent-soft: #c1efd510;
-  --button-text: #13251f;
-  --button-hover: #dbf9e8;
-  --mint: #c1efd5;
-  --muted: #9ca8b5;
-  --line: #2a343f;
+  --accent-soft: #91bcf512;
+  --button-text: #10213b;
+  --button-hover: #bad5ff;
+  --mint: #91bcf5;
+  --muted: #9faec1;
+  --line: #2a3646;
   --heading: "Poppins", sans-serif;
   --header-height: 100px;
 }
@@ -63,7 +63,7 @@
 .photo-caption svg,
 .achievement-photo-label > svg,
 .api-status > svg {
-  color: #c1efd5;
+  color: #91bcf5;
 }
 :root[data-theme="light"] .tech-icon-light {
   filter: none;
@@ -412,7 +412,7 @@ h3 {
   right: 27px;
   bottom: 30px;
   font-size: 34px;
-  color: #c1efd5;
+  color: #91bcf5;
 }
 .portrait-bottom {
   padding-top: 17px;
@@ -710,7 +710,7 @@ h2,
 }
 .api-status > svg {
   margin-left: auto;
-  color: #c1efd5;
+  color: #91bcf5;
 }
 .api-visual > .visual-label {
   background: #1b2d32;
@@ -979,7 +979,7 @@ h2,
   border: 1px solid #ffffff1a;
 }
 .photo-caption svg {
-  color: #c1efd5;
+  color: #91bcf5;
 }
 .about-copy .about-heading {
   margin-bottom: 25px;
@@ -1059,7 +1059,7 @@ h2,
 }
 .achievement-photo-label > svg {
   flex-shrink: 0;
-  color: #c1efd5;
+  color: #91bcf5;
 }
 .achievement-copy {
   padding: 28px;
