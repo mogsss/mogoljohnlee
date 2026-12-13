@@ -11,6 +11,7 @@ import {
 import { ArrowUpRight, Github, MessageCircle, Moon, Sun } from "lucide-react";
 import { Home, About, Projects, Contact, NotFound } from "./Portfolio";
 import usePortfolioMotion from "./usePortfolioMotion";
+import VisitorCounter from "./VisitorCounter";
 
 function Site() {
   const [theme, setTheme] = useState(
@@ -278,6 +279,7 @@ function Site() {
         </Routes>
       </main>
       <footer className="site-footer container">
+        <VisitorCounter />
         <Link className="footer-name" to="/">
           John Lee Mogol<span>.</span>
         </Link>

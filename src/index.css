@@ -1901,6 +1901,30 @@ h2,
   letter-spacing: -0.4px;
   color: var(--text);
 }
+.visitor-counter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 145px;
+  min-height: 24px;
+  font-size: 11px;
+  order: 1;
+}
+.visitor-counter img {
+  width: 120px;
+  height: 22px;
+  object-fit: contain;
+  object-position: left center;
+}
+.site-footer .back-top {
+  order: 2;
+}
+@media (max-width: 760px) {
+  .visitor-counter {
+    width: 100%;
+    order: 3;
+  }
+}
 .footer-name span {
   color: var(--mint);
 }

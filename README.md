@@ -34,6 +34,8 @@ Technology logos are served locally from `src/assets/tech`, sourced from [Devico
 
 ## Publish
 
+The public footer counter uses a [Hits SVG badge](https://github.com/silentsoft/hits), keyed to `mogsss.github.io/mogoljohnlee`. It starts counting from installation, counts badge loads rather than unique people, and is shared across all portfolio routes. The image stays mounted during in-app navigation and theme changes. It only loads on `mogsss.github.io`, so localhost previews do not increase the tally. If Hits is unavailable, the footer displays “Visits unavailable” instead of inventing a number. This third-party service does not recover past traffic.
+
 ```sh
 npm run deploy
 ```
