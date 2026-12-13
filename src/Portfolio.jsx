@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Camera,
   Code2,
   Database,
   Facebook,
@@ -32,6 +33,11 @@ import aiAwardPhoto from "./assets/ai-innovation-second-place.jpg";
 import aiTeamPhoto from "./assets/ai-innovation-team.jpg";
 import hack4govGroupPhoto from "./assets/hack4gov-event-group.jpg";
 import hack4govTeamPhoto from "./assets/hack4gov-team.jpg";
+import ojtCover from "./assets/ojt-camera-cover.jpg";
+import ojtCamera from "./assets/ojt-camera-side.jpg";
+import ojtLab from "./assets/ojt-computer-lab.jpg";
+import ojtWorkstation from "./assets/ojt-workstation.jpg";
+import ojtGroup from "./assets/ojt-dict-group.jpg";
 
 const github = "https://github.com/mogsss";
 const facebook = "https://www.facebook.com/ugh.mogs/";
@@ -708,6 +714,89 @@ function AchievementsSection() {
   );
 }
 
+function OjtExperience() {
+  const [colorVisible, setColorVisible] = useState(false);
+  const photos = [
+    {
+      src: ojtCamera,
+      alt: "John Lee photographing a DICT training activity",
+      label: "Activity documentation",
+    },
+    {
+      src: ojtLab,
+      alt: "John Lee standing in the DICT computer laboratory",
+      label: "Inside the computer lab",
+    },
+    {
+      src: ojtWorkstation,
+      alt: "John Lee using a laptop at a DICT workstation",
+      label: "At the workstation",
+    },
+    {
+      src: ojtGroup,
+      alt: "OJT group photo with DICT staff in the computer laboratory",
+      label: "With the DICT team",
+    },
+  ];
+  return (
+    <article className="ojt-card" aria-labelledby="ojt-heading">
+      <button
+        type="button"
+        className={`ojt-cover${colorVisible ? " is-color" : ""}`}
+        aria-label="Reveal color in the DICT OJT cover photo"
+        aria-pressed={colorVisible}
+        onClick={() => setColorVisible(!colorVisible)}
+      >
+        <img
+          src={ojtCover}
+          alt="John Lee, viewed from behind, holding a camera during an activity at DICT Oriental Mindoro"
+          loading="lazy"
+          width="1536"
+          height="2048"
+        />
+        <span className="ojt-cover-caption">
+          <Camera size={20} aria-hidden="true" />
+          <span>
+            Behind the scenes<small>Hover or tap to reveal color</small>
+          </span>
+        </span>
+      </button>
+      <div className="ojt-copy">
+        <p className="eyebrow">
+          <Camera size={15} aria-hidden="true" /> ON-THE-JOB TRAINING
+        </p>
+        <h3 id="ojt-heading">DICT Oriental Mindoro</h3>
+        <p className="ojt-organization">
+          Department of Information and Communications Technology
+        </p>
+        <span className="ojt-hours">500 hours</span>
+        <p className="ojt-description">
+          A look at my 500-hour on-the-job training experience at DICT Oriental
+          Mindoro, through moments from the office, computer lab, and training
+          activities.
+        </p>
+        <div className="ojt-gallery" aria-label="DICT OJT photo gallery">
+          {photos.map(({ src, alt, label }) => (
+            <a
+              key={src}
+              href={src}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`View ${label.toLowerCase()} photo (opens in a new tab)`}
+            >
+              <img src={src} alt={alt} loading="lazy" />
+              <span>
+                {label}
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 function ExperienceSection() {
   const certifications = [
     {
@@ -743,10 +832,11 @@ function ExperienceSection() {
             </h2>
           </div>
           <p className="section-description">
-            Client-facing experience and continued learning shape how I
-            communicate, collaborate, and build.
+            On-the-job training, client-facing experience, and continued
+            learning shape how I communicate, collaborate, and build.
           </p>
         </div>
+        <OjtExperience />
         <div className="experience-grid">
           <div>
             <h3 className="career-label">Work experience</h3>

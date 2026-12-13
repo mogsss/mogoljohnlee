@@ -308,3 +308,63 @@ test("interactive project previews respond to the pointer and respect reduced mo
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog")).toBeVisible();
 });
+
+test("DICT OJT cover reveals color on hover and keyboard focus", async ({
+  page,
+}) => {
+  await page.goto("about");
+  const card = page.getByRole("article", { name: "DICT Oriental Mindoro" });
+  const cover = card.getByRole("button", {
+    name: "Reveal color in the DICT OJT cover photo",
+  });
+  const image = cover.locator("img");
+  await expect(card.getByText("500 hours", { exact: true })).toBeVisible();
+  await expect(card.locator(".ojt-gallery a")).toHaveCount(4);
+  await card.scrollIntoViewIfNeeded();
+  await image.evaluate((image) => image.decode());
+  await expect(image).toHaveCSS("filter", "grayscale(1)");
+  await cover.hover();
+  await expect(image).toHaveCSS("filter", "grayscale(0)");
+  await page.mouse.move(0, 0);
+  await expect(image).toHaveCSS("filter", "grayscale(1)");
+  await cover.focus();
+  await expect(image).toHaveCSS("filter", "grayscale(0)");
+  await card.screenshot({ path: "test-results/ojt-desktop.png" });
+});
+
+test("DICT OJT cover toggles color on touch without overflowing the mobile screen", async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto("about");
+    const card = page.getByRole("article", { name: "DICT Oriental Mindoro" });
+    const cover = card.getByRole("button", {
+      name: "Reveal color in the DICT OJT cover photo",
+    });
+    const image = cover.locator("img");
+    await cover.scrollIntoViewIfNeeded();
+    await expect(image).toHaveCSS("filter", "grayscale(1)");
+    await cover.tap();
+    await expect(cover).toHaveAttribute("aria-pressed", "true");
+    await expect(image).toHaveCSS("filter", "grayscale(0)");
+    await cover.tap();
+    await expect(cover).toHaveAttribute("aria-pressed", "false");
+    await expect(image).toHaveCSS("filter", "grayscale(1)");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await card.screenshot({ path: "test-results/ojt-mobile.png" });
+  } finally {
+    await context.close();
+  }
+});
