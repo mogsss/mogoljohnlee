@@ -1,6 +1,94 @@
 import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 
+for (const width of [390, 1440]) {
+  test(`theme reveal starts at its button and handles rapid clicks at ${width}px`, async ({
+    page,
+  }) => {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({
+      colorScheme: "dark",
+      reducedMotion: "no-preference",
+    });
+    await page.addInitScript(() => {
+      window.themeReveals = [];
+      const animate = Element.prototype.animate;
+      Element.prototype.animate = function (frames, options) {
+        if (options?.pseudoElement === "::view-transition-new(root)")
+          window.themeReveals.push({ frames, options });
+        return animate.call(this, frames, options);
+      };
+    });
+    await page.goto("contact");
+    const button = page.locator(".theme-toggle");
+    const bounds = await button.boundingBox();
+    await button.click();
+    await expect
+      .poll(() => page.evaluate(() => window.themeReveals.length))
+      .toBe(1);
+    const reveal = await page.evaluate(() => window.themeReveals[0]);
+    expect(reveal.frames.clipPath[0]).toBe(
+      `circle(0px at ${bounds.x + bounds.width / 2}px ${bounds.y + bounds.height / 2}px)`,
+    );
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await button.click();
+    await button.click();
+    await button.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator(".theme-sun")).toHaveCSS("opacity", "1");
+    expect(
+      await page.evaluate(() => localStorage.getItem("portfolio-theme")),
+    ).toBe("dark");
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document
+              .getAnimations()
+              .filter(
+                (animation) =>
+                  animation.effect?.pseudoElement ===
+                  "::view-transition-new(root)",
+              ).length,
+        ),
+      )
+      .toBe(0);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("theme switching stays instant for reduced motion, keyboard, and unsupported browsers", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    window.themeTransitionCount = 0;
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = (...args) => {
+      window.themeTransitionCount++;
+      return start(...args);
+    };
+  });
+  await page.goto("contact");
+  const button = page.locator(".theme-toggle");
+  await button.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(await page.evaluate(() => window.themeTransitionCount)).toBe(0);
+  await expect(button).toHaveAttribute("data-instant", "true");
+  await page.evaluate(() => {
+    document.startViewTransition = undefined;
+  });
+  await button.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator(".theme-moon")).toHaveCSS("opacity", "1");
+});
+
 test("home highlights open the right About section and contact offers Facebook", async ({
   page,
 }) => {

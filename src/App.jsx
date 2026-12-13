@@ -1,4 +1,5 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   BrowserRouter,
   Link,
@@ -24,6 +25,9 @@ function Site() {
     () => document.documentElement.dataset.theme || "dark",
   );
   const explicitTheme = useRef(false);
+  const themeTransition = useRef(null);
+  const themeRevision = useRef(0);
+  const intendedTheme = useRef(theme);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
   const { pathname, hash } = useLocation();
@@ -48,20 +52,72 @@ function Site() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    intendedTheme.current = theme;
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", theme === "dark" ? "#10171f" : "#f7faf8");
   }, [theme]);
 
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
+  const toggleTheme = (event) => {
+    const nextTheme = intendedTheme.current === "dark" ? "light" : "dark";
+    intendedTheme.current = nextTheme;
     explicitTheme.current = true;
-    setTheme(nextTheme);
-    try {
-      localStorage.setItem("portfolio-theme", nextTheme);
-    } catch {
-      /* Keep the selected theme for this visit. */
+    const revision = ++themeRevision.current;
+    themeTransition.current?.skipTransition();
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const instant = reduced || event.detail === 0;
+    event.currentTarget.dataset.instant = String(instant);
+    const apply = () => {
+      if (revision !== themeRevision.current) return;
+      flushSync(() => setTheme(nextTheme));
+      document.documentElement.dataset.theme = nextTheme;
+      try {
+        localStorage.setItem("portfolio-theme", nextTheme);
+      } catch {
+        /* Keep the selected theme for this visit. */
+      }
+    };
+    if (instant || !document.startViewTransition) {
+      apply();
+      return;
     }
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = bounds.left + bounds.width / 2;
+    const y = bounds.top + bounds.height / 2;
+    const radius = Math.hypot(
+      Math.max(x, innerWidth - x),
+      Math.max(y, innerHeight - y),
+    );
+    const transition = document.startViewTransition(apply);
+    themeTransition.current = transition;
+    transition.ready
+      .then(() => {
+        if (revision !== themeRevision.current) return;
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${radius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 450,
+            easing: "cubic-bezier(0.77, 0, 0.175, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        );
+      })
+      .catch(() => {
+        /* Skipping an interrupted transition rejects ready normally. */
+      });
+    transition.finished
+      .finally(() => {
+        if (themeTransition.current === transition)
+          themeTransition.current = null;
+      })
+      .catch(() => {});
   };
 
   useEffect(() => {
@@ -130,11 +186,8 @@ function Site() {
               title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
               onClick={toggleTheme}
             >
-              {theme === "dark" ? (
-                <Sun size={25} aria-hidden="true" />
-              ) : (
-                <Moon size={25} aria-hidden="true" />
-              )}
+              <Sun className="theme-sun" size={25} aria-hidden="true" />
+              <Moon className="theme-moon" size={25} aria-hidden="true" />
             </button>
             <button
               ref={menuButton}
