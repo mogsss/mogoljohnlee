@@ -90,7 +90,7 @@ function Site() {
       "/": "Web & Mobile Developer",
       "/projects": "Projects",
       "/about": "About",
-      "/contact": "Let’s Talk" ,
+      "/contact": "Let’s Talk",
     };
     document.title = `John Lee Mogol — ${titles[pathname] || "Page Not Found"}`;
   }, [pathname]);
@@ -113,7 +113,7 @@ function Site() {
             <span className="brand-name">
               JOHN LEE MOGOL
               <br />
-              <small>DEVELOPER & CREATIVE THINKER</small>
+              <small>Web & mobile developer</small>
             </span>
           </Link>
           <div className="header-controls">
@@ -175,7 +175,8 @@ function Site() {
               to="/contact"
               onClick={() => setMenuOpen(false)}
             >
-              Let's talk<ArrowUpRight size={16} />
+              Let's talk
+              <ArrowUpRight size={16} />
             </NavLink>
           </nav>
         </div>

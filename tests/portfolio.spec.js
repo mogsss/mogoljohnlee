@@ -9,7 +9,7 @@ test("home renders its portrait and featured work without runtime errors", async
   await page.goto("./");
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Building digital",
+    "John Lee",
   );
   await expect(page.locator(".project-card")).toHaveCount(2);
   await expect(page.locator(".portrait-frame img")).toBeVisible();
@@ -96,7 +96,7 @@ for (const width of [390, 820]) {
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     await expect(
-      navigation.getByRole("link", { name: "Let’s talk" }),
+      navigation.getByRole("link", { name: /Let.s talk/ }),
     ).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(navigation).toBeHidden();
@@ -118,10 +118,10 @@ test("navigation stays consistent across breakpoint changes and marks Contact ac
   );
   await page
     .getByRole("navigation")
-    .getByRole("link", { name: "Let’s talk" })
+    .getByRole("link", { name: /Let.s talk/ })
     .click();
   await expect(
-    page.getByRole("navigation").getByRole("link", { name: "Let’s talk" }),
+    page.getByRole("navigation").getByRole("link", { name: /Let.s talk/ }),
   ).toHaveAttribute("aria-current", "page");
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByRole("navigation")).toBeHidden();
@@ -137,7 +137,7 @@ test("landscape navigation stays inside the visible screen", async ({
   const box = await navigation.boundingBox();
   expect(box.y).toBeGreaterThanOrEqual(80);
   expect(box.y + box.height).toBeLessThanOrEqual(390);
-  await navigation.getByRole("link", { name: "Let’s talk" }).click();
+  await navigation.getByRole("link", { name: /Let.s talk/ }).click();
   await expect(page).toHaveURL(/\/contact$/);
 });
 

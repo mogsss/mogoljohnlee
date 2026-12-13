@@ -284,12 +284,12 @@ function ProjectSection({ preview = false }) {
         <div className="section-heading">
           <div>
             <Eyebrow icon={<FolderCode size={15} strokeWidth={1.7} />}>
-              SELECTED PROJECTS
+              Selected projects
             </Eyebrow>
             <h2>
-              Ideas turned into
+              Mobile experiences.
               <br />
-              <span className="muted-heading">real experiences.</span>
+              <span className="muted-heading">Connected systems.</span>
             </h2>
           </div>
           {preview ? (
@@ -433,13 +433,9 @@ function Skills() {
         <div className="section-heading">
           <div>
             <Eyebrow icon={<Wrench size={15} strokeWidth={1.7} />}>
-              WHAT I BRING
+              How I build
             </Eyebrow>
-            <h2>
-              A practical toolkit.
-              <br />
-              <span className="muted-heading">A thoughtful approach.</span>
-            </h2>
+            <h2>From screen to server.</h2>
           </div>
           <p className="section-description">
             I work across the stack to connect good design with useful
@@ -457,7 +453,7 @@ function Skills() {
           ))}
         </div>
         <div className="toolkit">
-          <span>TECHNOLOGIES I USE</span>
+          <span>Technologies I use</span>
           <div>
             {technologies.map((tech) => (
               <span key={tech}>
@@ -469,7 +465,7 @@ function Skills() {
         </div>
         <div className="tools-section">
           <div className="tools-heading">
-            <h3>Tools behind the work.</h3>
+            <h3>The tools I use</h3>
             <p>
               My setup for writing code, collaborating, and building web and
               mobile apps.
@@ -511,7 +507,7 @@ function AboutSection({ full = false }) {
         </div>
         <div className="about-copy">
           <Eyebrow icon={<UserRound size={15} strokeWidth={1.7} />}>
-            THE PERSON BEHIND THE CODE
+            A little about me
           </Eyebrow>
           <Heading className="about-heading">
             Hi, I’m John Lee.
@@ -533,7 +529,7 @@ function AboutSection({ full = false }) {
           </p>
           {full ? (
             <div className="education">
-              <span className="eyebrow">EDUCATION</span>
+              <span className="eyebrow">Education</span>
               <h3>BS in Information Technology</h3>
               <p>
                 Pinamalayan Maritime Foundation and Technological College Inc.
@@ -622,7 +618,7 @@ function AchievementsSection() {
       <div className="container">
         <div className="section-heading">
           <div>
-            <Eyebrow>COMPETITIONS & RECOGNITION</Eyebrow>
+            <Eyebrow>Competitions & recognition</Eyebrow>
             <h2 id="achievements-heading">
               Learning together.
               <br />
@@ -842,7 +838,7 @@ function OjtExperience() {
       </button>
       <div className="ojt-copy">
         <p className="eyebrow">
-          <Camera size={15} aria-hidden="true" /> ON-THE-JOB TRAINING
+          <Camera size={15} aria-hidden="true" /> On-the-job training
         </p>
         <h3 id="ojt-heading">DICT Oriental Mindoro</h3>
         <p className="ojt-organization">
@@ -934,7 +930,7 @@ function ExperienceSection() {
       <div className="container">
         <div className="section-heading">
           <div>
-            <Eyebrow>EXPERIENCE & LEARNING</Eyebrow>
+            <Eyebrow>Experience & learning</Eyebrow>
             <h2 id="experience-heading">
               Working with people.
               <br />
@@ -1011,7 +1007,7 @@ function ContactSection({ full = false }) {
     >
       <div className="container">
         <Eyebrow icon={<MessageCircle size={15} strokeWidth={1.7} />}>
-          LET’S CONNECT
+          Let’s connect
         </Eyebrow>
         <div className="contact-grid">
           <div>
@@ -1075,17 +1071,15 @@ export function Home() {
     <>
       <section className="hero container">
         <div className="hero-copy">
-          <div className="intro-label">WEB & MOBILE DEVELOPER</div>
+          <div className="intro-label">Web & mobile developer</div>
           <h1>
-            Building digital
+            John Lee
             <br />
-            experiences
-            <br />
-            with <span>purpose.</span>
+            Mogol<span>.</span>
           </h1>
           <p>
-            I’m John Lee Mogol. I turn ideas into thoughtful websites and mobile
-            apps that solve everyday problems.
+            Web and mobile development, from interface to API. My work includes
+            DiskarTech, a job-matching platform for working students.
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" to="/projects">
@@ -1096,7 +1090,7 @@ export function Home() {
             </Link>
           </div>
           <div className="hero-social">
-            <span>FIND ME ON</span>
+            <span>Find me on</span>
             <a
               href={github}
               target="_blank"
@@ -1119,10 +1113,6 @@ export function Home() {
           </div>
         </div>
         <div className="hero-portrait">
-          <div className="portrait-top">
-            <span>MEET THE DEVELOPER</span>
-            <UserRound size={15} strokeWidth={1.7} aria-hidden="true" />
-          </div>
           <div className="portrait-frame">
             <img
               src={profile}
@@ -1131,28 +1121,22 @@ export function Home() {
               width="1127"
               height="1396"
             />
-            <div className="portrait-badge">
-              <Code2 size={21} strokeWidth={1.7} aria-hidden="true" />
-              <span>
-                Ideas into code.<small>WEB & MOBILE DEVELOPMENT</small>
-              </span>
-            </div>
           </div>
           <div className="portrait-bottom">
-            <span>DEVELOPING IDEAS INTO SOMETHING REAL.</span>
+            <span>John Lee Mogol</span>
             <Code2 size={20} />
           </div>
         </div>
         <div className="hero-bottom">
           <a href="#work">
-            SCROLL TO EXPLORE <ArrowDown size={15} />
+            Explore my projects <ArrowDown size={15} />
           </a>
-          <span>THOUGHTFUL DESIGN. PURPOSEFUL DEVELOPMENT.</span>
+          <span>React Native. Laravel. Built around people.</span>
         </div>
       </section>
       <div className="stack-strip">
         <div className="container">
-          <span>BUILT WITH A LITTLE CURIOSITY &</span>
+          <span>My development stack</span>
           {["React", "React Native", "Laravel", "MySQL"].map((tech) => (
             <span key={tech}>
               <TechnologyIcon name={tech} />
@@ -1172,7 +1156,7 @@ export function Projects() {
   return (
     <>
       <div className="page-intro container">
-        <Eyebrow>THE PORTFOLIO</Eyebrow>
+        <Eyebrow>Projects</Eyebrow>
         <h1>
           Built to be <span>useful.</span>
         </h1>
