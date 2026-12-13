@@ -18,6 +18,10 @@ test("home highlights open the right About section and contact offers Facebook",
   );
   expect(top).toBeGreaterThanOrEqual(88);
   await page.goto("contact");
+  await expect(page.getByRole("link", { name: /Email me/ })).toHaveAttribute(
+    "href",
+    "mailto:mogoljohnlee@gmail.com",
+  );
   await expect(
     page.getByRole("link", { name: /Message me.*Connect on Facebook/ }),
   ).toHaveAttribute("href", "https://www.facebook.com/ugh.mogs/");

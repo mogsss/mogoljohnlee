@@ -13,6 +13,7 @@ import {
   GitBranch,
   Github,
   MapPin,
+  Mail,
   MessageCircle,
   Package,
   Smartphone,
@@ -1033,6 +1034,16 @@ function ContactSection({ full = false }) {
             </a>
           </div>
           <div className="contact-links">
+            <a href="mailto:mogoljohnlee@gmail.com">
+              <span className="contact-icon">
+                <Mail size={23} />
+              </span>
+              <span>
+                <small>Email me</small>
+                <strong>mogoljohnlee@gmail.com</strong>
+              </span>
+              <ArrowUpRight size={22} />
+            </a>
             <a href={facebook} target="_blank" rel="noreferrer">
               <span className="contact-icon">
                 <MessageCircle size={23} />
