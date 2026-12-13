@@ -21,6 +21,7 @@
   --space-section: 112px;
   --radius-photo: 12px;
   --header-height: 88px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -316,10 +317,15 @@ h3 {
   border-radius: 4px;
   transition:
     background 0.2s,
-    transform 0.2s;
+    transform 150ms var(--ease-out);
 }
-.button:hover {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    transform: translateY(-2px);
+  }
+}
+.button:active {
+  transform: scale(0.97);
 }
 .button-primary {
   background: var(--mint);

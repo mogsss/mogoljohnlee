@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { Home, About, Projects, Contact, NotFound } from "./Portfolio";
+import usePortfolioMotion from "./usePortfolioMotion";
 
 function Site() {
   const [theme, setTheme] = useState(
@@ -26,6 +27,7 @@ function Site() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
   const { pathname } = useLocation();
+  usePortfolioMotion(pathname);
 
   useEffect(() => {
     try {

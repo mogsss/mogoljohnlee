@@ -1,6 +1,64 @@
 import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 
+test("portfolio entrances run once and keyboard navigation settles motion", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.motionEntrances = [];
+    const original = Element.prototype.animate;
+    Element.prototype.animate = function (...args) {
+      window.motionEntrances.push(this.className || this.tagName);
+      return original.apply(this, args);
+    };
+  });
+  await page.goto("./");
+  await expect
+    .poll(() =>
+      page.evaluate(() => window.motionEntrances.includes("hero-portrait")),
+    )
+    .toBe(true);
+  await page.keyboard.press("Tab");
+  await expect
+    .poll(() =>
+      page
+        .locator(".hero")
+        .evaluate((hero) => hero.getAnimations({ subtree: true }).length),
+    )
+    .toBe(0);
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: "Projects", exact: true })
+    .click();
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: "Home", exact: true })
+    .click();
+  expect(
+    await page.evaluate(
+      () =>
+        window.motionEntrances.filter((name) => name === "hero-portrait")
+          .length,
+    ),
+  ).toBe(1);
+});
+
+test("reduced motion skips portfolio entrances and keeps content visible", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await expect(page.locator(".hero h1")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".hero-portrait")).toHaveCSS("transform", "none");
+  await page.locator(".project-grid").scrollIntoViewIfNeeded();
+  await expect(page.locator(".project-grid")).toHaveCSS("opacity", "1");
+  expect(
+    await page
+      .locator("#main")
+      .evaluate((main) => main.getAnimations({ subtree: true }).length),
+  ).toBe(0);
+});
+
 test("home renders its portrait and featured work without runtime errors", async ({
   page,
 }) => {
