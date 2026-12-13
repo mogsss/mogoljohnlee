@@ -869,6 +869,94 @@ h2,
 .contact-section {
   background: var(--bg);
 }
+.experience-section {
+  border-bottom: 1px solid var(--line);
+}
+.experience-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.experience-grid > * {
+  min-width: 0;
+}
+.career-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mint);
+  margin-bottom: 20px;
+}
+.experience-card {
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #141e28;
+}
+.experience-date {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 24px;
+}
+.experience-card h4 {
+  font-family: var(--heading);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+.experience-company {
+  color: var(--mint);
+  font-size: 13px;
+  margin-top: 8px;
+}
+.experience-highlights {
+  list-style: disc;
+  padding-left: 17px;
+  margin: 25px 0 0;
+  display: grid;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+.experience-highlights li::marker {
+  color: var(--mint);
+}
+.certification-list {
+  border-top: 1px solid var(--line);
+}
+.certification {
+  display: grid;
+  grid-template-columns: 46px 1fr 18px;
+  gap: 18px;
+  align-items: start;
+  padding: 27px 0;
+  border-bottom: 1px solid var(--line);
+}
+.certificate-year {
+  font-size: 11px;
+  color: var(--mint);
+  padding-top: 3px;
+}
+.certification h4 {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.certification p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.certification > svg {
+  color: var(--mint);
+  margin-top: 5px;
+}
 .contact-grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -1243,6 +1331,21 @@ h2,
   }
 }
 @media (max-width: 760px) {
+  .experience-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .experience-card {
+    padding: 24px 20px;
+  }
+  .experience-card h4 {
+    font-size: 20px;
+  }
+  .certification {
+    grid-template-columns: 38px 1fr 18px;
+    gap: 12px;
+    padding-block: 23px;
+  }
   .container {
     width: calc(100% - 40px);
   }

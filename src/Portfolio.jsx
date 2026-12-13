@@ -403,6 +403,101 @@ function AboutSection({ full = false }) {
   );
 }
 
+function ExperienceSection() {
+  const certifications = [
+    {
+      title: "CyberSafety Seminar",
+      year: "2025",
+      note: "Certificate of Participation",
+    },
+    {
+      title: "From Basics to Brilliance: A Seminar on Essential Tech Skills",
+      year: "2025",
+      note: "Seminar",
+    },
+    {
+      title: "Open-Source Intelligence Workshop - OSINT",
+      year: "2024",
+      note: "Workshop",
+    },
+  ];
+
+  return (
+    <section
+      className="experience-section section-pad"
+      aria-labelledby="experience-heading"
+    >
+      <div className="container">
+        <div className="section-heading">
+          <div>
+            <Eyebrow>EXPERIENCE & LEARNING</Eyebrow>
+            <h2 id="experience-heading">
+              Working with people.
+              <br />
+              <span className="muted-heading">Growing through experience.</span>
+            </h2>
+          </div>
+          <p className="section-description">
+            Client-facing experience and continued learning shape how I
+            communicate, collaborate, and build.
+          </p>
+        </div>
+        <div className="experience-grid">
+          <div>
+            <h3 className="career-label">Work experience</h3>
+            <article className="experience-card">
+              <div className="experience-date">
+                <span className="status-dot" />
+                <span>
+                  <time dateTime="2025-03">March 2025</time> — Present
+                </span>
+              </div>
+              <h4>Freelance Sales Agent</h4>
+              <p className="experience-company">Myfi Network</p>
+              <ul className="experience-highlights">
+                <li>
+                  Generated and qualified leads for internet services,
+                  converting prospects into paying customers through direct
+                  outreach and clear product explanations.
+                </li>
+                <li>
+                  Collaborated with team members to meet sales targets and
+                  maintain consistent performance in a competitive field
+                  environment.
+                </li>
+                <li>
+                  Managed around 100+ inquiries and follow-ups, ensuring timely
+                  responses and increasing client engagement.
+                </li>
+              </ul>
+              <div className="tags">
+                <span>Lead generation</span>
+                <span>Client relations</span>
+                <span>Team collaboration</span>
+              </div>
+            </article>
+          </div>
+          <div>
+            <h3 className="career-label">Certifications & learning</h3>
+            <div className="certification-list">
+              {certifications.map((certificate) => (
+                <article className="certification" key={certificate.title}>
+                  <span className="certificate-year">{certificate.year}</span>
+                  <div>
+                    <h4>{certificate.title}</h4>
+                    <p>{certificate.note}</p>
+                  </div>
+                  <Check size={18} aria-hidden="true" />
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ContactSection({ full = false }) {
   const Heading = full ? "h1" : "h2";
   return (
@@ -590,6 +685,7 @@ export function About() {
   return (
     <>
       <AboutSection full />
+      <ExperienceSection />
       <Skills />
       <ContactSection />
     </>
