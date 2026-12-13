@@ -212,7 +212,7 @@ h3 {
   display: flex;
   align-items: center;
   gap: 18px;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 5px;
   padding: 12px 20px;
   color: var(--mint);
@@ -2001,6 +2001,24 @@ h2,
   transform: translateY(-3px);
   background: #071a35;
 }
+.floating-message > svg {
+  animation: message-heartbeat 3s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes message-heartbeat {
+  0%,
+  18%,
+  36%,
+  100% {
+    transform: scale(1);
+  }
+  9% {
+    transform: scale(1.18);
+  }
+  27% {
+    transform: scale(1.12);
+  }
+}
 .floating-message-label {
   position: absolute;
   right: calc(100% + 12px);
@@ -2036,6 +2054,9 @@ h2,
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .floating-message > svg {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }
