@@ -1950,17 +1950,17 @@ h2,
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: var(--mint);
-  color: var(--button-text);
-  border: 1px solid var(--line);
-  box-shadow: 0 6px 24px #081b3030;
+  background: #0b2345;
+  color: #ffffff;
+  border: 1px solid #355072;
+  box-shadow: 0 6px 24px #081b3040;
   transition:
     transform 0.2s,
     background 0.2s;
 }
 .floating-message:hover {
   transform: translateY(-3px);
-  background: var(--button-hover);
+  background: #071a35;
 }
 .floating-message-label {
   position: absolute;
