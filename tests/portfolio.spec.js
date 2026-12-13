@@ -330,6 +330,27 @@ test("DICT OJT cover reveals color on hover and keyboard focus", async ({
   await cover.focus();
   await expect(image).toHaveCSS("filter", "grayscale(0)");
   await card.screenshot({ path: "test-results/ojt-desktop.png" });
+  const photoLink = card.getByRole("link", {
+    name: "View activity documentation photo",
+    exact: true,
+  });
+  await photoLink.click();
+  const viewer = page.getByRole("dialog", {
+    name: "Activity documentation",
+    exact: true,
+  });
+  await expect(viewer).toBeVisible();
+  await viewer.getByRole("button", { name: "Next OJT photo" }).click();
+  await expect(page.getByRole("dialog")).toHaveAccessibleName(
+    "Inside the computer lab",
+  );
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("dialog")).toHaveAccessibleName(
+    "At the workstation",
+  );
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(photoLink).toBeFocused();
 });
 
 test("DICT OJT cover toggles color on touch without overflowing the mobile screen", async ({
@@ -364,6 +385,18 @@ test("DICT OJT cover toggles color on touch without overflowing the mobile scree
       ),
     ).toBe(true);
     await card.screenshot({ path: "test-results/ojt-mobile.png" });
+    await card
+      .getByRole("link", { name: "View with the dict team photo", exact: true })
+      .tap();
+    await expect(page.getByRole("dialog")).toHaveAccessibleName(
+      "With the DICT team",
+    );
+    await page.getByRole("button", { name: "Next OJT photo" }).tap();
+    await expect(page.getByRole("dialog")).toHaveAccessibleName(
+      "Activity documentation",
+    );
+    await page.getByRole("button", { name: "Close OJT photo viewer" }).tap();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   } finally {
     await context.close();
   }

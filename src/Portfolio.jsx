@@ -714,8 +714,84 @@ function AchievementsSection() {
   );
 }
 
+function OjtPhotoViewer({ photos, index, onChange, onClose, returnFocus }) {
+  const dialog = useRef(null);
+  useEffect(() => {
+    const element = dialog.current;
+    const trigger = returnFocus.current;
+    element.showModal();
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      element.close();
+      document.body.style.overflow = oldOverflow;
+      trigger?.focus({ preventScroll: true });
+    };
+  }, [returnFocus]);
+  const step = (direction) =>
+    onChange((index + direction + photos.length) % photos.length);
+  const photo = photos[index];
+  return (
+    <dialog
+      ref={dialog}
+      className="ojt-viewer"
+      aria-labelledby="ojt-photo-title"
+      onCancel={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          step(event.key === "ArrowRight" ? 1 : -1);
+        }
+      }}
+    >
+      <div className="ojt-viewer-inner">
+        <div className="ojt-viewer-top">
+          <span>DICT / FIELD NOTES</span>
+          <button
+            className="icon-button"
+            onClick={onClose}
+            aria-label="Close OJT photo viewer"
+          >
+            <X size={22} />
+          </button>
+        </div>
+        <img src={photo.src} alt={photo.alt} />
+        <div className="ojt-viewer-bottom">
+          <div aria-live="polite">
+            <h3 id="ojt-photo-title">{photo.label}</h3>
+            <p>
+              {index + 1} / {photos.length} · DICT Oriental Mindoro
+            </p>
+          </div>
+          <div className="ojt-viewer-controls">
+            <button
+              className="icon-button"
+              aria-label="Previous OJT photo"
+              onClick={() => step(-1)}
+            >
+              <ArrowRight className="previous-photo" size={21} />
+            </button>
+            <button
+              className="icon-button"
+              aria-label="Next OJT photo"
+              onClick={() => step(1)}
+            >
+              <ArrowRight size={21} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
 function OjtExperience() {
   const [colorVisible, setColorVisible] = useState(false);
+  const [photoIndex, setPhotoIndex] = useState(null);
+  const galleryTrigger = useRef(null);
   const photos = [
     {
       src: ojtCamera,
@@ -754,10 +830,13 @@ function OjtExperience() {
           width="1536"
           height="2048"
         />
+        <span className="ojt-field-tag">
+          FIELD NOTES <ArrowUpRight size={16} aria-hidden="true" />
+        </span>
         <span className="ojt-cover-caption">
           <Camera size={20} aria-hidden="true" />
           <span>
-            Behind the scenes<small>Hover or tap to reveal color</small>
+            Learning, in action.<small>Hover or tap to reveal color</small>
           </span>
         </span>
       </button>
@@ -769,22 +848,44 @@ function OjtExperience() {
         <p className="ojt-organization">
           Department of Information and Communications Technology
         </p>
-        <span className="ojt-hours">500 hours</span>
+        <span className="ojt-hours">
+          <strong>500</strong> hours
+        </span>
         <p className="ojt-description">
           A look at my 500-hour on-the-job training experience at DICT Oriental
           Mindoro, through moments from the office, computer lab, and training
           activities.
         </p>
+        <p className="ojt-gallery-heading">
+          Moments from the field <span>PHOTO JOURNAL</span>
+        </p>
         <div className="ojt-gallery" aria-label="DICT OJT photo gallery">
-          {photos.map(({ src, alt, label }) => (
+          {photos.map(({ src, alt, label }, index) => (
             <a
               key={src}
               href={src}
               target="_blank"
               rel="noreferrer"
-              aria-label={`View ${label.toLowerCase()} photo (opens in a new tab)`}
+              aria-label={`View ${label.toLowerCase()} photo`}
+              onClick={(event) => {
+                if (
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.shiftKey ||
+                  event.altKey
+                )
+                  return;
+                event.preventDefault();
+                galleryTrigger.current = event.currentTarget;
+                setPhotoIndex(index);
+              }}
             >
-              <img src={src} alt={alt} loading="lazy" />
+              <div className="ojt-thumbnail">
+                <img src={src} alt={alt} loading="lazy" />
+                <span aria-hidden="true">
+                  <ArrowUpRight size={18} />
+                </span>
+              </div>
               <span>
                 {label}
                 <ArrowUpRight size={13} aria-hidden="true" />
@@ -793,6 +894,15 @@ function OjtExperience() {
           ))}
         </div>
       </div>
+      {photoIndex !== null && (
+        <OjtPhotoViewer
+          photos={photos}
+          index={photoIndex}
+          onChange={setPhotoIndex}
+          onClose={() => setPhotoIndex(null)}
+          returnFocus={galleryTrigger}
+        />
+      )}
     </article>
   );
 }
