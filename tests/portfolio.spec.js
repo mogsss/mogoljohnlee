@@ -282,3 +282,29 @@ for (const width of [320, 900, 901, 1440]) {
     }
   });
 }
+
+test("interactive project previews respond to the pointer and respect reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("projects");
+  const preview = page.getByRole("button", {
+    name: "View DiskarTech details",
+    exact: true,
+  });
+  await preview.hover({ position: { x: 35, y: 35 } });
+  await expect(preview).not.toHaveCSS("transform", "none");
+  await page.mouse.move(0, 0);
+  await expect(preview).toHaveCSS("transform", "none");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await preview.hover({ position: { x: 35, y: 35 } });
+  await expect(preview).toHaveCSS("transform", "none");
+  await preview.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await preview.focus();
+  await expect(preview).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toBeVisible();
+});

@@ -213,6 +213,57 @@ function ProjectDialog({ project, onClose }) {
   );
 }
 
+function ProjectPreview({ project, onOpen }) {
+  const frame = useRef(null);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  const reset = (event) => {
+    cancelAnimationFrame(frame.current);
+    for (const name of ["--tilt-x", "--tilt-y", "--pointer-x", "--pointer-y"])
+      event.currentTarget.style.removeProperty(name);
+  };
+  const followPointer = (event) => {
+    if (
+      event.pointerType !== "mouse" ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const target = event.currentTarget;
+    const bounds = target.parentElement.getBoundingClientRect();
+    const x = Math.max(
+      0,
+      Math.min(1, (event.clientX - bounds.left) / target.offsetWidth),
+    );
+    const y = Math.max(
+      0,
+      Math.min(1, (event.clientY - bounds.top) / target.offsetHeight),
+    );
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      target.style.setProperty("--tilt-x", `${(x - 0.5) * 6}deg`);
+      target.style.setProperty("--tilt-y", `${(0.5 - y) * 6}deg`);
+      target.style.setProperty("--pointer-x", `${x * 100}%`);
+      target.style.setProperty("--pointer-y", `${y * 100}%`);
+    });
+  };
+  return (
+    <button
+      className="project-preview"
+      onClick={onOpen}
+      onPointerMove={followPointer}
+      onPointerLeave={reset}
+      onPointerCancel={reset}
+      aria-label={`View ${project.title} details`}
+    >
+      <ProjectVisual project={project} />
+      <span className="preview-arrow">
+        <ArrowUpRight size={22} />
+      </span>
+    </button>
+  );
+}
+
 function ProjectSection({ preview = false }) {
   const [filter, setFilter] = useState("All projects");
   const [selected, setSelected] = useState(null);
@@ -264,16 +315,10 @@ function ProjectSection({ preview = false }) {
         <div className="project-grid">
           {visible.map((project) => (
             <article className="project-card" key={project.id}>
-              <button
-                className="project-preview"
-                onClick={() => setSelected(project)}
-                aria-label={`View ${project.title} details`}
-              >
-                <ProjectVisual project={project} />
-                <span className="preview-arrow">
-                  <ArrowUpRight size={22} />
-                </span>
-              </button>
+              <ProjectPreview
+                project={project}
+                onOpen={() => setSelected(project)}
+              />
               <div className="project-meta">
                 <span>{project.label}</span>
                 <span>{project.year}</span>
