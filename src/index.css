@@ -8,15 +8,15 @@
   color-scheme: dark;
   --text: #eef3fa;
   --bg: #10171f;
-  --surface: #141e28;
-  --section: #121c26;
+  --surface: #152337;
+  --section: #122033;
   --header: #10171ff2;
   --accent-soft: #91bcf512;
   --button-text: #10213b;
   --button-hover: #bad5ff;
   --mint: #91bcf5;
-  --muted: #9faec1;
-  --line: #2a3646;
+  --muted: #adbbcf;
+  --line: #304159;
   --heading: "Poppins", sans-serif;
   --space-section: 112px;
   --radius-photo: 12px;
@@ -28,7 +28,7 @@
   --text: #101e34;
   --bg: #f7faf8;
   --surface: #ffffff;
-  --section: #edf2f8;
+  --section: #e8eef7;
   --header: #f7faf8f2;
   --mint: #0b2345;
   --muted: #3c4e68;
@@ -167,8 +167,8 @@ h3 {
   color: var(--mint);
 }
 .brand-name {
-  font-size: 11px;
-  letter-spacing: 1.8px;
+  font-size: 13px;
+  letter-spacing: -0.2px;
   font-weight: 700;
   line-height: 1.7;
   border-left: 1px solid var(--line);
@@ -255,7 +255,7 @@ h3 {
   top: 15px;
 }
 .hero {
-  padding-top: 65px;
+  padding-top: 76px;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 48px;
@@ -294,7 +294,7 @@ h3 {
   font-weight: inherit;
 }
 .hero-copy > p {
-  max-width: 440px;
+  max-width: 455px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.9;
@@ -407,11 +407,7 @@ h3 {
   transform: translateX(-50%);
   border-radius: 50% 50% 12px 12px;
   border: 1px solid var(--line);
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--mint) 18%, var(--surface)),
-    var(--accent-soft)
-  );
+  background: color-mix(in srgb, var(--mint) 16%, var(--surface));
 }
 .portrait-frame::after,
 .about-photo::after {
@@ -452,7 +448,7 @@ h3 {
   padding: 23px 0;
   margin-top: 5px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0;
 }
 .hero-bottom a {
@@ -557,6 +553,74 @@ h2,
   font-size: 13px;
   line-height: 1.9;
   color: var(--muted);
+}
+.highlights-section {
+  border-bottom: 1px solid var(--line);
+}
+.highlights-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.highlights-list > a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: 25px 12px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.highlights-list > a > svg {
+  color: var(--mint);
+}
+.highlights-list > a > div {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.highlights-list span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.highlights-list h3 {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-top: 9px;
+}
+.highlights-list p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 10px;
+}
+.highlights-list > a:hover h3 {
+  color: var(--mint);
+}
+.contact-links > a > span:nth-child(2) {
+  min-width: 0;
+}
+.contact-links strong {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .highlights-list {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .highlights-list > a {
+    grid-template-columns: 28px minmax(0, 1fr) 22px;
+    gap: 18px;
+    align-items: start;
+    padding-top: 24px;
+  }
+  .highlights-list > a > div {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .highlights-list h3 {
+    font-size: 19px;
+  }
 }
 .work-section {
   background: var(--section);
@@ -702,7 +766,7 @@ h2,
   border-radius: 2px;
 }
 .api-visual {
-  background: #1b2d32;
+  background: #1a2d48;
   padding: 35px 35px 0;
 }
 .api-window {
@@ -770,7 +834,7 @@ h2,
   color: #91bcf5;
 }
 .api-visual > .visual-label {
-  background: #1b2d32;
+  background: #1a2d48;
   color: #a4bdb5;
 }
 .screenshot-visual {
@@ -800,8 +864,8 @@ h2,
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 8px;
-  letter-spacing: 1.4px;
+  font-size: 11px;
+  letter-spacing: 0;
   color: var(--muted);
   margin: 23px 0 12px;
 }
@@ -831,7 +895,7 @@ h2,
   color: var(--mint);
 }
 .project-card > p {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.85;
   color: var(--muted);
   max-width: 430px;
@@ -844,7 +908,7 @@ h2,
   margin-top: 20px;
 }
 .tags > span {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
   border: 1px solid var(--line);
   border-radius: 3px;
@@ -902,14 +966,14 @@ h2,
   letter-spacing: -0.4px;
 }
 .service p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.9;
   margin: 15px 0 26px;
   max-width: 280px;
 }
 .service small {
-  font-size: 8px;
+  font-size: 10px;
   color: var(--muted);
   letter-spacing: 1.2px;
 }
@@ -920,8 +984,8 @@ h2,
   padding-top: 30px;
 }
 .toolkit > span {
-  font-size: 8px;
-  letter-spacing: 1.4px;
+  font-size: 11px;
+  letter-spacing: 0;
   color: var(--muted);
   padding-top: 6px;
 }
@@ -993,7 +1057,7 @@ h2,
 }
 .development-tools p {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.8;
   margin-top: 5px;
 }
@@ -1036,7 +1100,7 @@ h2,
   margin-bottom: 25px;
 }
 .about-copy > p:not(.eyebrow) {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.95;
   color: var(--muted);
   margin-bottom: 17px;
@@ -1064,6 +1128,15 @@ h2,
   line-height: 1.7;
 }
 .contact-section {
+  --bg: #10233f;
+  --text: #f0f5fc;
+  --mint: #afd0ff;
+  --muted: #bdcbe0;
+  --line: #3c506e;
+  --accent-soft: #afd0ff12;
+  --button-text: #10233f;
+  --button-hover: #d0e2ff;
+  color: var(--text);
   background: var(--bg);
 }
 .ojt-card {
@@ -1411,7 +1484,7 @@ h2,
   color: #91bcf5;
 }
 .achievement-copy {
-  padding: 28px;
+  padding: 32px;
 }
 .achievement-result {
   display: flex;
@@ -1443,7 +1516,7 @@ h2,
   margin-top: 7px;
 }
 .achievement-description {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.9;
   color: var(--muted);
   margin-top: 20px;
@@ -1461,8 +1534,8 @@ h2,
 }
 .achievement-gallery > p {
   grid-column: 1 / -1;
-  font-size: 8px;
-  letter-spacing: 1.5px;
+  font-size: 11px;
+  letter-spacing: 0;
   color: var(--muted);
   margin-bottom: 2px;
 }
@@ -1563,7 +1636,7 @@ h2,
   display: grid;
   gap: 15px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.9;
 }
 .experience-highlights li::marker {
@@ -1647,9 +1720,9 @@ h2,
   gap: 9px;
 }
 .contact-links small {
-  font-size: 8px;
+  font-size: 11px;
   color: var(--muted);
-  letter-spacing: 1.7px;
+  letter-spacing: 0;
 }
 .contact-links strong {
   font-size: 14px;

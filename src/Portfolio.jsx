@@ -1038,7 +1038,7 @@ function ContactSection({ full = false }) {
                 <MessageCircle size={23} />
               </span>
               <span>
-                <small>LET’S TALK</small>
+                <small>Message me</small>
                 <strong>Connect on Facebook</strong>
               </span>
               <ArrowUpRight size={22} />
@@ -1048,7 +1048,7 @@ function ContactSection({ full = false }) {
                 <Github size={23} />
               </span>
               <span>
-                <small>EXPLORE THE CODE</small>
+                <small>Explore the code</small>
                 <strong>github.com/mogsss</strong>
               </span>
               <ArrowUpRight size={22} />
@@ -1078,8 +1078,8 @@ export function Home() {
             Mogol<span>.</span>
           </h1>
           <p>
-            Web and mobile development, from interface to API. My work includes
-            DiskarTech, a job-matching platform for working students.
+            I build web and mobile experiences that connect people to
+            opportunities. From the first screen to the API behind it.
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" to="/projects">
@@ -1123,7 +1123,7 @@ export function Home() {
             />
           </div>
           <div className="portrait-bottom">
-            <span>John Lee Mogol</span>
+            <span>Based in Oriental Mindoro</span>
             <Code2 size={20} />
           </div>
         </div>
@@ -1146,6 +1146,51 @@ export function Home() {
         </div>
       </div>
       <ProjectSection preview />
+      <section className="highlights-section section-pad">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <Eyebrow icon={<Trophy size={15} strokeWidth={1.7} />}>
+                Beyond the code
+              </Eyebrow>
+              <h2>Built in practice.</h2>
+            </div>
+            <p className="section-description">
+              Hands-on experience, regional competitions, and the people I learn
+              alongside.
+            </p>
+          </div>
+          <div className="highlights-list">
+            <Link to="/about#experience-heading">
+              <Camera size={27} strokeWidth={1.5} aria-hidden="true" />
+              <div>
+                <span>500-hour internship</span>
+                <h3>DICT Oriental Mindoro</h3>
+                <p>Field documentation and time with the DICT team.</p>
+              </div>
+              <ArrowUpRight size={22} aria-hidden="true" />
+            </Link>
+            <Link to="/about#achievements-heading">
+              <Zap size={27} strokeWidth={1.5} aria-hidden="true" />
+              <div>
+                <span>2nd place · Student category</span>
+                <h3>AI Innovation Challenge</h3>
+                <p>Team SYSTAINABLE, MIMAROPA.</p>
+              </div>
+              <ArrowUpRight size={22} aria-hidden="true" />
+            </Link>
+            <Link to="/about#achievements-heading">
+              <Trophy size={27} strokeWidth={1.5} aria-hidden="true" />
+              <div>
+                <span>2nd place · Team achievement</span>
+                <h3>Hack4Gov MIMAROPA</h3>
+                <p>Cybersecurity challenges in a field of 12 participants.</p>
+              </div>
+              <ArrowUpRight size={22} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
       <Skills />
       <AboutSection />
       <ContactSection />

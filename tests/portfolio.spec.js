@@ -1,6 +1,44 @@
 import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 
+test("home highlights open the right About section and contact offers Facebook", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await page
+    .locator(
+      '.highlights-list a[href="/mogoljohnlee/about#experience-heading"]',
+    )
+    .click();
+  await expect(page).toHaveURL(/about#experience-heading$/);
+  const heading = page.locator("#experience-heading");
+  await expect(heading).toBeInViewport();
+  const top = await heading.evaluate(
+    (element) => element.getBoundingClientRect().top,
+  );
+  expect(top).toBeGreaterThanOrEqual(88);
+  await page.goto("contact");
+  await expect(
+    page.getByRole("link", { name: /Message me.*Connect on Facebook/ }),
+  ).toHaveAttribute("href", "https://www.facebook.com/ugh.mogs/");
+});
+
+test("slow portrait requests never hold back the hero text", async ({
+  page,
+}) => {
+  await page.route("**/john-lee-cutout-v2-*.png", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    await route.abort();
+  });
+  await page.goto("./", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".hero h1")).toHaveCSS("opacity", "1", {
+    timeout: 2600,
+  });
+  await expect(page.locator(".hero-actions")).toHaveCSS("opacity", "1", {
+    timeout: 1000,
+  });
+});
+
 test("portfolio entrances run once and keyboard navigation settles motion", async ({
   page,
 }) => {

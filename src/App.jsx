@@ -26,7 +26,7 @@ function Site() {
   const explicitTheme = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   usePortfolioMotion(pathname);
 
   useEffect(() => {
@@ -88,6 +88,10 @@ function Site() {
   useEffect(() => {
     setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
+    if (hash)
+      document
+        .getElementById(hash.slice(1))
+        ?.scrollIntoView({ behavior: "instant" });
     const titles = {
       "/": "Web & Mobile Developer",
       "/projects": "Projects",
@@ -95,7 +99,7 @@ function Site() {
       "/contact": "Let’s Talk",
     };
     document.title = `John Lee Mogol — ${titles[pathname] || "Page Not Found"}`;
-  }, [pathname]);
+  }, [pathname, hash]);
   return (
     <>
       <a className="skip-link" href="#main">
@@ -113,7 +117,7 @@ function Site() {
               jm<span>.</span>
             </span>
             <span className="brand-name">
-              JOHN LEE MOGOL
+              John Lee Mogol
               <br />
               <small>Web & mobile developer</small>
             </span>

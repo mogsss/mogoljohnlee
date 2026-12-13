@@ -3,7 +3,7 @@ export const projects = [
     id: "diskartech",
     title: "DiskarTech",
     category: "Mobile",
-    label: "FEATURED · MOBILE APPLICATION",
+    label: "Featured mobile application",
     year: "2026",
     description:
       "Connecting working students with flexible opportunities and local employers.",
@@ -23,7 +23,7 @@ export const projects = [
     id: "diskartech-api",
     title: "DiskarTech API",
     category: "Web",
-    label: "BACKEND · API DEVELOPMENT",
+    label: "Backend & API development",
     year: "2026",
     description:
       "The Laravel backend behind job applications, accounts, and employer workflows.",
