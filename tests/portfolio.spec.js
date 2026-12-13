@@ -6,6 +6,7 @@ test("home renders its portrait and featured work without runtime errors", async
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("./");
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Building digital",
   );
@@ -144,6 +145,7 @@ for (const width of [320, 390, 600, 768, 900, 901, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of ["./", "projects", "about", "contact"]) {
       await page.goto(route);
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
       await expect(page.locator("main")).toBeVisible();
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth,
@@ -159,6 +161,41 @@ for (const width of [320, 390, 600, 768, 900, 901, 1024, 1440, 1920]) {
     }
   });
 }
+
+test("Poppins is locally available across the interface", async ({ page }) => {
+  await page.goto("./");
+  const fonts = await page.evaluate(async () => {
+    await document.fonts.load('500 16px "Poppins"');
+    await document.fonts.load('italic 400 16px "Poppins"');
+    return {
+      loaded: document.fonts.check('500 16px "Poppins"'),
+      heading: getComputedStyle(document.querySelector("h1")).fontFamily,
+      accent: getComputedStyle(document.querySelector("h1 > span")).fontFamily,
+      body: getComputedStyle(document.body).fontFamily,
+    };
+  });
+  expect(fonts.loaded).toBe(true);
+  for (const family of [fonts.heading, fonts.accent, fonts.body]) {
+    expect(family).toContain("Poppins");
+  }
+});
+
+test("direct-page redirects restore the renamed site path", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await page.evaluate(() =>
+    sessionStorage.setItem(
+      "portfolio-redirect",
+      "/mogoljohnlee/projects?source=direct#work",
+    ),
+  );
+  await page.reload();
+  await expect(page).toHaveURL(/\/mogoljohnlee\/projects\?source=direct#work$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Built to be",
+  );
+});
 
 test("direct routes and the not-found page remain navigable", async ({
   page,

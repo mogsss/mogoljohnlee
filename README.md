@@ -1,6 +1,6 @@
 ﻿# John Lee Mogol — Portfolio
 
-A responsive React portfolio with a navy and mint theme, original profile photography, selected web and mobile work, project filters, and accessible project dialogs.
+A responsive React portfolio with a navy and mint theme, self-hosted Poppins typography, original profile photography, selected web and mobile work, project filters, and accessible project dialogs.
 
 ## Local development
 
@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173/mogoljohnleeportfolio/`. In PowerShell with script execution disabled, use `npm.cmd` instead of `npm`.
+Open `http://localhost:5173/mogoljohnlee/`. In PowerShell with script execution disabled, use `npm.cmd` instead of `npm`.
 
 ## Validate
 
@@ -36,4 +36,4 @@ DiskarTech frontend and backend are featured as the latest work verified in Dece
 npm run deploy
 ```
 
-The deployment script builds the site and publishes `dist` to the `gh-pages` branch. GitHub Pages serves it at `https://mogsss.github.io/mogoljohnleeportfolio/`. The Vite base path and BrowserRouter basename match this repository. `public/404.html` restores direct page URLs through a same-origin redirect.
+The deployment script builds the site and publishes `dist` to the `gh-pages` branch. GitHub Pages serves it at `https://mogsss.github.io/mogoljohnlee/`. The Vite base path and BrowserRouter basename match this repository. `public/404.html` restores direct page URLs through a same-origin redirect.

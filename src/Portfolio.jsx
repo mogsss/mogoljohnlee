@@ -357,7 +357,7 @@ function AboutSection({ full = false }) {
         <div className="about-photo">
           <img
             src={profile}
-            alt="John Lee Mogol at a computer workstation"
+            alt="John Lee Mogol outdoors in a black shirt"
             loading="lazy"
           />
           <div className="photo-caption">
@@ -526,10 +526,10 @@ export function Home() {
           <div className="portrait-frame">
             <img
               src={profile}
-              alt="John Lee Mogol smiling at a computer workstation"
+              alt="Portrait of John Lee Mogol outdoors"
               fetchPriority="high"
-              width="1800"
-              height="1200"
+              width="960"
+              height="1280"
             />
             <div className="portrait-overlay" />
             <div className="portrait-name">
