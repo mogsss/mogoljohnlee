@@ -33,7 +33,7 @@ import aiAwardPhoto from "./assets/ai-innovation-second-place.jpg";
 import aiTeamPhoto from "./assets/ai-innovation-team.jpg";
 import hack4govGroupPhoto from "./assets/hack4gov-event-group.jpg";
 import hack4govCompetitionCover from "./assets/hack4gov-competition-cover.png";
-import ojtCover from "./assets/ojt-camera-cover.jpg";
+import ojtCover from "./assets/ojt-camera-cover-enhanced.jpg";
 import ojtCamera from "./assets/ojt-camera-side.jpg";
 import ojtLab from "./assets/ojt-computer-lab.jpg";
 import ojtWorkstation from "./assets/ojt-workstation.jpg";
@@ -827,8 +827,8 @@ function OjtExperience() {
           src={ojtCover}
           alt="John Lee, viewed from behind, holding a camera during an activity at DICT Oriental Mindoro"
           loading="lazy"
-          width="1536"
-          height="2048"
+          width="2610"
+          height="3480"
         />
         <span className="ojt-field-tag">
           FIELD NOTES <ArrowUpRight size={16} aria-hidden="true" />
