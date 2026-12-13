@@ -2381,51 +2381,19 @@ h2,
     padding-bottom: 95px;
   }
 }
-:is(
-    .portrait-frame,
-    .about-photo,
-    .achievement-photo,
-    .achievement-gallery a,
-    .ojt-gallery a
-  )
-  img {
+:is(.achievement-photo, .achievement-gallery a, .ojt-gallery a) img {
   filter: grayscale(1);
   transition: filter 0.6s ease;
 }
-:is(
-    .portrait-frame,
-    .about-photo,
-    .achievement-photo,
-    .achievement-gallery a,
-    .ojt-gallery a
-  ):focus-within
+:is(.achievement-photo, .achievement-gallery a, .ojt-gallery a):focus-within
   img,
-:is(
-    .portrait-frame,
-    .about-photo,
-    .achievement-photo,
-    .achievement-gallery a,
-    .ojt-gallery a
-  ):active
-  img {
+:is(.achievement-photo, .achievement-gallery a, .ojt-gallery a):active img {
   filter: grayscale(0);
 }
 @media (hover: hover) {
-  :is(
-      .portrait-frame,
-      .about-photo,
-      .achievement-photo,
-      .achievement-gallery a,
-      .ojt-gallery a
-    ):hover
-    img {
+  :is(.achievement-photo, .achievement-gallery a, .ojt-gallery a):hover img {
     filter: grayscale(0);
   }
-}
-.portrait-frame:focus-visible,
-.about-photo:focus-visible {
-  outline: 2px solid var(--mint);
-  outline-offset: 6px;
 }
 @media (prefers-reduced-motion: reduce) {
   .floating-message > svg {

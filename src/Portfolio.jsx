@@ -499,7 +499,7 @@ function AboutSection({ full = false }) {
   return (
     <section className="about-section section-pad">
       <div className="container about-grid">
-        <div className="about-photo" tabIndex={0}>
+        <div className="about-photo">
           <img
             src={profile}
             alt="John Lee Mogol in a black shirt"
@@ -1123,7 +1123,7 @@ export function Home() {
             <span>MEET THE DEVELOPER</span>
             <UserRound size={15} strokeWidth={1.7} aria-hidden="true" />
           </div>
-          <div className="portrait-frame" tabIndex={0}>
+          <div className="portrait-frame">
             <img
               src={profile}
               alt="Portrait of John Lee Mogol"
