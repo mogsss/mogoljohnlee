@@ -403,7 +403,7 @@ test("DICT OJT cover toggles color on touch without overflowing the mobile scree
   }
 });
 
-test("portraits stay in color while event photos reveal color on hover and focus", async ({
+test("portraits stay in color with gallery thumbnails while main covers reveal color", async ({
   page,
 }) => {
   await page.goto("./");
@@ -433,8 +433,11 @@ test("portraits stay in color while event photos reveal color on hover and focus
     /hack4gov-competition-cover/,
   );
   await checkReveal(hackCover);
-  await checkReveal(page.locator(".achievement-gallery a").first());
-  await checkReveal(page.locator(".ojt-gallery a").first());
+  for (const image of await page
+    .locator(".achievement-gallery img, .ojt-gallery img")
+    .all()) {
+    await expect(image).toHaveCSS("filter", "none");
+  }
 });
 
 test("direct About fallback fetches a fresh app shell and legacy cover URLs stay available", async ({

@@ -2367,17 +2367,16 @@ h2,
     padding-bottom: 95px;
   }
 }
-:is(.achievement-photo, .achievement-gallery a, .ojt-gallery a) img {
+.achievement-photo img {
   filter: grayscale(1);
   transition: filter 0.6s ease;
 }
-:is(.achievement-photo, .achievement-gallery a, .ojt-gallery a):focus-within
-  img,
-:is(.achievement-photo, .achievement-gallery a, .ojt-gallery a):active img {
+.achievement-photo:focus-within img,
+.achievement-photo:active img {
   filter: grayscale(0);
 }
 @media (hover: hover) {
-  :is(.achievement-photo, .achievement-gallery a, .ojt-gallery a):hover img {
+  .achievement-photo:hover img {
     filter: grayscale(0);
   }
 }
