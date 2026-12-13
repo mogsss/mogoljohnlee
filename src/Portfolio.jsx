@@ -14,6 +14,7 @@ import {
   MessageCircle,
   Package,
   Smartphone,
+  Trophy,
   X,
   Zap,
 } from "lucide-react";
@@ -21,6 +22,8 @@ import profile from "./assets/john-lee.jpg";
 import appHome from "./assets/diskartech-home.jpg";
 import schedule from "./assets/diskartech-schedule.png";
 import { projects } from "./projects";
+import aiCertificate from "./assets/ai-innovation-certificates.jpg";
+import hack4govCertificate from "./assets/hack4gov-certificate.jpg";
 
 const github = "https://github.com/mogsss";
 const facebook = "https://www.facebook.com/mogstechjohnlee";
@@ -459,6 +462,106 @@ function AboutSection({ full = false }) {
   );
 }
 
+function AchievementsSection() {
+  const achievements = [
+    {
+      title: "AI Innovation Challenge MIMAROPA",
+      category: "Student category · Team SYSTAINABLE",
+      date: "December 1–2, 2026",
+      dateTime: "2026-12-01",
+      description:
+        "Our team placed second in the student category, among 6 student participants. The challenge brought together 12 participants across the student and professional categories.",
+      image: aiCertificate,
+      alt: "John Lee F. Mogol and Team SYSTAINABLE participation certificates for the AI Innovation Challenge",
+      tags: ["AI innovation", "Student category"],
+    },
+    {
+      title: "Hack4Gov MIMAROPA",
+      category: "Regional cybersecurity competition",
+      date: "September 28, 2026",
+      dateTime: "2026-09-28",
+      description:
+        "Our team earned second place in the Hack4Gov MIMAROPA competition, among 12 participants.",
+      image: hack4govCertificate,
+      alt: "John Lee F. Mogol's Certificate of Participation at the 2026 MIMAROPA Hack4Gov competition",
+      tags: ["Cybersecurity", "Team competition"],
+    },
+  ];
+
+  return (
+    <section
+      className="achievements-section section-pad"
+      aria-labelledby="achievements-heading"
+    >
+      <div className="container">
+        <div className="section-heading">
+          <div>
+            <Eyebrow>COMPETITIONS & RECOGNITION</Eyebrow>
+            <h2 id="achievements-heading">
+              Learning together.
+              <br />
+              <span className="muted-heading">Achieving as a team.</span>
+            </h2>
+          </div>
+          <p className="section-description">
+            Team achievements in AI innovation and cybersecurity, alongside
+            participation certificates from DICT MIMAROPA.
+          </p>
+        </div>
+        <div className="achievement-grid">
+          {achievements.map((achievement) => (
+            <article className="achievement-card" key={achievement.title}>
+              <a
+                className="achievement-photo"
+                href={achievement.image}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`View ${achievement.title} participation certificate photo (opens in a new tab)`}
+              >
+                <img
+                  src={achievement.image}
+                  alt={achievement.alt}
+                  loading="lazy"
+                  width="2040"
+                  height="1530"
+                />
+                <span className="certificate-photo-label">
+                  Certificate of Participation <ArrowUpRight size={17} />
+                </span>
+              </a>
+              <div className="achievement-copy">
+                <div className="achievement-result">
+                  <Trophy size={18} aria-hidden="true" />
+                  <span>2nd place · Team achievement</span>
+                </div>
+                <h3>{achievement.title}</h3>
+                <p className="achievement-category">{achievement.category}</p>
+                <time dateTime={achievement.dateTime}>{achievement.date}</time>
+                <p className="achievement-description">
+                  {achievement.description}
+                </p>
+                <div className="tags">
+                  {achievement.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+                <a
+                  className="text-link"
+                  href={achievement.image}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View participation certificate <ArrowUpRight size={17} />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ExperienceSection() {
   const certifications = [
     {
@@ -741,6 +844,7 @@ export function About() {
   return (
     <>
       <AboutSection full />
+      <AchievementsSection />
       <ExperienceSection />
       <Skills />
       <ContactSection />
