@@ -22,17 +22,17 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --text: #182b49;
+  --text: #101e34;
   --bg: #f7faf8;
   --surface: #ffffff;
   --section: #edf2f8;
   --header: #f7faf8f2;
-  --mint: #173d70;
-  --muted: #52647e;
+  --mint: #0b2345;
+  --muted: #3c4e68;
   --line: #ced8e5;
-  --accent-soft: #173d700d;
+  --accent-soft: #0b234512;
   --button-text: #ffffff;
-  --button-hover: #102d54;
+  --button-hover: #071a35;
 }
 .header-controls {
   display: flex;
