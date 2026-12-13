@@ -181,14 +181,19 @@ function ProjectDialog({ project, onClose }) {
             </span>
           ))}
         </div>
-        {project.github ? (
+        {project.website || project.github ? (
           <a
             className="button button-primary"
-            href={project.github}
+            href={project.website || project.github}
             target="_blank"
             rel="noreferrer"
           >
-            Explore repository <Github size={18} />
+            {project.website ? "Visit website" : "Explore repository"}
+            {project.website ? (
+              <ArrowUpRight size={18} />
+            ) : (
+              <Github size={18} />
+            )}
           </a>
         ) : (
           <p className="project-note">
@@ -270,14 +275,22 @@ function ProjectSection({ preview = false }) {
                     {project.title}
                   </button>
                 </h3>
-                {project.github && (
+                {(project.website || project.github) && (
                   <a
-                    href={project.github}
+                    href={project.website || project.github}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`${project.title} on GitHub`}
+                    aria-label={
+                      project.website
+                        ? `Visit ${project.title} website`
+                        : `${project.title} on GitHub`
+                    }
                   >
-                    <Github size={21} />
+                    {project.website ? (
+                      <ArrowUpRight size={21} />
+                    ) : (
+                      <Github size={21} />
+                    )}
                   </a>
                 )}
               </div>

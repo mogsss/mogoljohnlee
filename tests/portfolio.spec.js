@@ -14,7 +14,7 @@ test("home renders its portrait and featured work without runtime errors", async
   await expect(page.locator(".portrait-frame img")).toBeVisible();
   await page.locator(".portrait-frame img").evaluate((image) => image.decode());
   await expect(
-    page.locator('a[href="https://github.com/mogsss/diskartech-frontend"]'),
+    page.locator('a[href="https://diskartech.world"]'),
   ).toBeVisible();
   await page.screenshot({
     path: "test-results/home-desktop.png",
@@ -33,8 +33,8 @@ test("project filters and accessible detail dialog work", async ({ page }) => {
     .click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Explore repository" }),
-  ).toHaveAttribute("href", "https://github.com/mogsss/diskartech-frontend");
+    page.getByRole("link", { name: "Visit website", exact: true }),
+  ).toHaveAttribute("href", "https://diskartech.world");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: "Web", exact: true }).click();

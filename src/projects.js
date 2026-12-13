@@ -8,6 +8,7 @@ export const projects = [
     description:
       "Connecting working students with flexible opportunities and local employers.",
     tech: ["React Native", "Expo", "TypeScript"],
+    website: "https://diskartech.world",
     github: "https://github.com/mogsss/diskartech-frontend",
     detail:
       "A mobile job matching platform built around the needs of working students. The app brings job discovery, application tracking, employer tools, messaging, and interview scheduling into one experience.",
