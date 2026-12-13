@@ -7,7 +7,15 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
-import { ArrowUpRight, Github, Menu, Moon, Sun, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Github,
+  Menu,
+  MessageCircle,
+  Moon,
+  Sun,
+  X,
+} from "lucide-react";
 import { Home, About, Projects, Contact, NotFound } from "./Portfolio";
 
 function Site() {
@@ -207,6 +215,19 @@ function Site() {
           Back to top ↑
         </a>
       </footer>
+      <a
+        className="floating-message"
+        href="https://www.facebook.com/ugh.mogs/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Message John Lee on Facebook (opens in a new tab)"
+        title="Message me on Facebook"
+      >
+        <MessageCircle size={26} strokeWidth={1.8} aria-hidden="true" />
+        <span className="floating-message-label" aria-hidden="true">
+          Let’s talk
+        </span>
+      </a>
     </>
   );
 }

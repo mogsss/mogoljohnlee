@@ -1940,6 +1940,62 @@ h2,
     font-size: 43px;
   }
 }
+.floating-message {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 18;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--button-text);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 24px #081b3030;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.floating-message:hover {
+  transform: translateY(-3px);
+  background: var(--button-hover);
+}
+.floating-message-label {
+  position: absolute;
+  right: calc(100% + 12px);
+  padding: 9px 13px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+}
+.floating-message:hover .floating-message-label,
+.floating-message:focus-visible .floating-message-label {
+  opacity: 1;
+  visibility: visible;
+}
+.site-footer {
+  padding-right: 80px;
+}
+@media (max-width: 760px) {
+  .floating-message {
+    width: 54px;
+    height: 54px;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  .site-footer {
+    padding-right: 0;
+    padding-bottom: 95px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
