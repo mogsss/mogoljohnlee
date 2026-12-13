@@ -213,3 +213,72 @@ test("direct routes and the not-found page remain navigable", async ({
   await page.getByRole("link", { name: "Back home" }).click();
   await expect(page).toHaveTitle(/Web & Mobile Developer/);
 });
+
+test("theme follows the device until a choice is saved and persists across visits", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("./");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+    "content",
+    "#f7faf8",
+  );
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+});
+
+for (const width of [320, 900, 901, 1440]) {
+  test(`both themes keep navigation and project dialogs usable at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("./");
+    for (const theme of ["light", "dark"]) {
+      await page
+        .getByRole("button", { name: `Switch to ${theme} mode` })
+        .click();
+      for (const route of ["", "projects", "about", "contact"]) {
+        await page.goto(`./${route}`);
+        await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        ).toBe(true);
+        await expect(page.locator(".theme-toggle")).toBeInViewport();
+      }
+      if (width <= 900)
+        await page.getByRole("button", { name: "Open menu" }).click();
+      await page
+        .getByRole("navigation")
+        .getByRole("link", { name: "Projects", exact: true })
+        .click();
+      await page
+        .getByRole("button", { name: "View DiskarTech details", exact: true })
+        .click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await page.goto("./");
+      if (width === 320 || width === 1440) {
+        await page.screenshot({
+          path: `test-results/theme-${theme}-${width}.png`,
+          fullPage: true,
+        });
+      }
+    }
+  });
+}

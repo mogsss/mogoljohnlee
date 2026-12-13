@@ -7,13 +7,52 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
-import { ArrowUpRight, Github, Menu, X } from "lucide-react";
+import { ArrowUpRight, Github, Menu, Moon, Sun, X } from "lucide-react";
 import { Home, About, Projects, Contact, NotFound } from "./Portfolio";
 
 function Site() {
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme || "dark",
+  );
+  const explicitTheme = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    try {
+      explicitTheme.current = ["light", "dark"].includes(
+        localStorage.getItem("portfolio-theme"),
+      );
+    } catch {
+      /* Theme switching also works when storage is unavailable. */
+    }
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const followSystem = () => {
+      if (!explicitTheme.current)
+        setTheme(systemTheme.matches ? "dark" : "light");
+    };
+    systemTheme.addEventListener("change", followSystem);
+    return () => systemTheme.removeEventListener("change", followSystem);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#10171f" : "#f7faf8");
+  }, [theme]);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    explicitTheme.current = true;
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem("portfolio-theme", nextTheme);
+    } catch {
+      /* Keep the selected theme for this visit. */
+    }
+  };
 
   useEffect(() => {
     const tablet = window.matchMedia("(max-width: 900px)");
@@ -69,17 +108,36 @@ function Site() {
               <small>DEVELOPER & CREATIVE THINKER</small>
             </span>
           </Link>
-          <button
-            ref={menuButton}
-            type="button"
-            className="menu-toggle icon-button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="navigation"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </button>
+          <div className="header-controls">
+            <button
+              type="button"
+              className="theme-toggle icon-button"
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              onClick={toggleTheme}
+            >
+              {theme === "dark" ? (
+                <Sun size={20} aria-hidden="true" />
+              ) : (
+                <Moon size={20} aria-hidden="true" />
+              )}
+            </button>
+            <button
+              ref={menuButton}
+              type="button"
+              className="menu-toggle icon-button"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="navigation"
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              {menuOpen ? (
+                <X aria-hidden="true" />
+              ) : (
+                <Menu aria-hidden="true" />
+              )}
+            </button>
+          </div>
           <nav
             id="navigation"
             className={menuOpen ? "navigation is-open" : "navigation"}

@@ -8,6 +8,22 @@
       content="John Lee Mogol is a web and mobile developer based in Oriental Mindoro, Philippines. Explore React Native, Laravel, and web development projects."
     />
     <meta name="theme-color" content="#10171f" />
+    <script>
+      (() => {
+        let savedTheme;
+        try {
+          savedTheme = localStorage.getItem("portfolio-theme");
+        } catch {}
+        const theme = ["light", "dark"].includes(savedTheme)
+          ? savedTheme
+          : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === "dark" ? "#10171f" : "#f7faf8";
+      })();
+    </script>
     <meta
       property="og:title"
       content="John Lee Mogol — Web & Mobile Developer"
