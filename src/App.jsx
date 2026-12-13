@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import {
   BrowserRouter,
   Link,
@@ -12,8 +12,32 @@ import { Home, About, Projects, Contact, NotFound } from "./Portfolio";
 
 function Site() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef(null);
   const { pathname } = useLocation();
+
   useEffect(() => {
+    const tablet = window.matchMedia("(max-width: 900px)");
+    const closeOnDesktop = () => {
+      if (!tablet.matches) setMenuOpen(false);
+    };
+    tablet.addEventListener("change", closeOnDesktop);
+    return () => tablet.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
     const titles = {
       "/": "Web & Mobile Developer",
@@ -46,18 +70,28 @@ function Site() {
             </span>
           </Link>
           <button
+            ref={menuButton}
+            type="button"
             className="menu-toggle icon-button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="navigation"
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            {menuOpen ? <X /> : <Menu />}
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
           <nav
             id="navigation"
             className={menuOpen ? "navigation is-open" : "navigation"}
             aria-label="Main navigation"
+            onBlur={(event) => {
+              if (
+                !event.currentTarget.contains(event.relatedTarget) &&
+                event.relatedTarget !== menuButton.current &&
+                !event.relatedTarget?.classList?.contains("navigation-backdrop")
+              )
+                setMenuOpen(false);
+            }}
           >
             {[
               ["/", "Home"],
@@ -68,17 +102,31 @@ function Site() {
                 {label}
               </NavLink>
             ))}
-            <Link
-              className="nav-contact"
+            <NavLink
+              className={({ isActive }) =>
+                `nav-contact${isActive ? " active" : ""}`
+              }
               to="/contact"
               onClick={() => setMenuOpen(false)}
             >
               Let’s talk <ArrowUpRight size={16} />
-            </Link>
+            </NavLink>
           </nav>
         </div>
       </header>
-      <main id="main">
+      {menuOpen && (
+        <button
+          type="button"
+          className="navigation-backdrop"
+          aria-label="Close navigation menu"
+          tabIndex={-1}
+          onClick={() => {
+            setMenuOpen(false);
+            menuButton.current?.focus();
+          }}
+        />
+      )}
+      <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />

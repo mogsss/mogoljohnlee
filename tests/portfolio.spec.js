@@ -63,7 +63,83 @@ test("mobile menu navigates and closes after selecting a page", async ({
   ).toBeVisible();
 });
 
-for (const width of [360, 390, 768, 1024, 1440]) {
+for (const width of [390, 820]) {
+  test(`navigation dismisses with Escape, outside click, and keyboard at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("./");
+    const toggle = page.getByRole("button", { name: "Open menu" });
+    const navigation = page.getByRole("navigation", {
+      name: "Main navigation",
+    });
+    await toggle.click();
+    await page.keyboard.press("Tab");
+    await expect(
+      navigation.getByRole("link", { name: "Home", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(navigation).toBeHidden();
+    await expect(toggle).toBeFocused();
+    await toggle.click();
+    await page.screenshot({ path: `test-results/navigation-${width}.png` });
+    await page
+      .getByRole("button", { name: "Close navigation menu", exact: true })
+      .click({ position: { x: 10, y: 500 } });
+    await expect(navigation).toBeHidden();
+    await expect(toggle).toBeFocused();
+    await toggle.click();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await expect(
+      navigation.getByRole("link", { name: "Let’s talk" }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(navigation).toBeHidden();
+  });
+}
+
+test("navigation stays consistent across breakpoint changes and marks Contact active", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 820, height: 900 });
+  await page.goto("./");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(page.getByRole("navigation")).toBeVisible();
+  await expect(page.locator(".navigation-backdrop")).toHaveCount(0);
+  await expect(page.locator(".menu-toggle")).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: "Let’s talk" })
+    .click();
+  await expect(
+    page.getByRole("navigation").getByRole("link", { name: "Let’s talk" }),
+  ).toHaveAttribute("aria-current", "page");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByRole("navigation")).toBeHidden();
+});
+
+test("landscape navigation stays inside the visible screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto("./");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const navigation = page.getByRole("navigation");
+  const box = await navigation.boundingBox();
+  expect(box.y).toBeGreaterThanOrEqual(80);
+  expect(box.y + box.height).toBeLessThanOrEqual(390);
+  await navigation.getByRole("link", { name: "Let’s talk" }).click();
+  await expect(page).toHaveURL(/\/contact$/);
+});
+
+for (const width of [320, 390, 600, 768, 900, 901, 1024, 1440, 1920]) {
   test(`pages fit the viewport at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const route of ["./", "projects", "about", "contact"]) {
