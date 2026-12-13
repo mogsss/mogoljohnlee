@@ -24,6 +24,10 @@ import schedule from "./assets/diskartech-schedule.png";
 import { projects } from "./projects";
 import aiCertificate from "./assets/ai-innovation-certificates.jpg";
 import hack4govCertificate from "./assets/hack4gov-certificate.jpg";
+import aiAwardPhoto from "./assets/ai-innovation-second-place.jpg";
+import aiTeamPhoto from "./assets/ai-innovation-team.jpg";
+import hack4govGroupPhoto from "./assets/hack4gov-event-group.jpg";
+import hack4govTeamPhoto from "./assets/hack4gov-team.jpg";
 
 const github = "https://github.com/mogsss";
 const facebook = "https://www.facebook.com/mogstechjohnlee";
@@ -472,7 +476,26 @@ function AchievementsSection() {
       description:
         "Our team placed second in the student category, among 6 student participants. The challenge brought together 12 participants across the student and professional categories.",
       image: aiCertificate,
-      alt: "John Lee F. Mogol and Team SYSTAINABLE participation certificates for the AI Innovation Challenge",
+      cover: aiAwardPhoto,
+      coverAlt:
+        "Team SYSTAINABLE holding their second-place recognition and participation certificates at the AI Innovation Challenge",
+      coverLabel: "2nd-place recognition · Team SYSTAINABLE",
+      photos: [
+        {
+          image: aiTeamPhoto,
+          caption: "Team SYSTAINABLE at the event",
+          alt: "Team SYSTAINABLE on stage at the AI Innovation Challenge",
+          width: 1536,
+          height: 2048,
+        },
+        {
+          image: aiCertificate,
+          caption: "Participation certificates",
+          alt: "AI Innovation Challenge participation certificates for John Lee F. Mogol and Team SYSTAINABLE",
+          width: 2040,
+          height: 1530,
+        },
+      ],
       tags: ["AI innovation", "Student category"],
     },
     {
@@ -483,7 +506,26 @@ function AchievementsSection() {
       description:
         "Our team earned second place in the Hack4Gov MIMAROPA competition, among 12 participants.",
       image: hack4govCertificate,
-      alt: "John Lee F. Mogol's Certificate of Participation at the 2026 MIMAROPA Hack4Gov competition",
+      cover: hack4govTeamPhoto,
+      coverAlt:
+        "Four team members beside the Hack4Gov MIMAROPA Cyber Challenge 2026 event banner",
+      coverLabel: "Hack4Gov MIMAROPA · Team photo",
+      photos: [
+        {
+          image: hack4govGroupPhoto,
+          caption: "Hack4Gov event group photo",
+          alt: "Group of participants on stage at the Hack4Gov MIMAROPA event",
+          width: 2048,
+          height: 1536,
+        },
+        {
+          image: hack4govCertificate,
+          caption: "Certificate of Participation",
+          alt: "John Lee F. Mogol's Hack4Gov MIMAROPA Certificate of Participation",
+          width: 2040,
+          height: 1530,
+        },
+      ],
       tags: ["Cybersecurity", "Team competition"],
     },
   ];
@@ -504,8 +546,8 @@ function AchievementsSection() {
             </h2>
           </div>
           <p className="section-description">
-            Team achievements in AI innovation and cybersecurity, alongside
-            participation certificates from DICT MIMAROPA.
+            Team achievements, event photos, and participation certificates from
+            AI innovation and cybersecurity competitions in MIMAROPA.
           </p>
         </div>
         <div className="achievement-grid">
@@ -513,20 +555,20 @@ function AchievementsSection() {
             <article className="achievement-card" key={achievement.title}>
               <a
                 className="achievement-photo"
-                href={achievement.image}
+                href={achievement.cover}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`View ${achievement.title} participation certificate photo (opens in a new tab)`}
+                aria-label={`View ${achievement.title} event photo (opens in a new tab)`}
               >
                 <img
-                  src={achievement.image}
-                  alt={achievement.alt}
+                  src={achievement.cover}
+                  alt={achievement.coverAlt}
                   loading="lazy"
-                  width="2040"
-                  height="1530"
+                  width="2048"
+                  height="1536"
                 />
-                <span className="certificate-photo-label">
-                  Certificate of Participation <ArrowUpRight size={17} />
+                <span className="achievement-photo-label">
+                  {achievement.coverLabel} <ArrowUpRight size={17} />
                 </span>
               </a>
               <div className="achievement-copy">
@@ -553,6 +595,32 @@ function AchievementsSection() {
                 >
                   View participation certificate <ArrowUpRight size={17} />
                 </a>
+              </div>
+              <div className="achievement-gallery">
+                <p>FROM THE EVENT</p>
+                {achievement.photos.map((photo) => (
+                  <a
+                    href={photo.image}
+                    target="_blank"
+                    rel="noreferrer"
+                    key={photo.caption}
+                    aria-label={`${photo.caption} (opens full-size photo in a new tab)`}
+                  >
+                    <figure>
+                      <img
+                        src={photo.image}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        loading="lazy"
+                      />
+                      <figcaption>
+                        {photo.caption}
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </figcaption>
+                    </figure>
+                  </a>
+                ))}
               </div>
             </article>
           ))}

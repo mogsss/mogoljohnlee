@@ -956,7 +956,7 @@ h2,
   aspect-ratio: 4 / 3;
   object-fit: contain;
 }
-.certificate-photo-label {
+.achievement-photo-label {
   position: absolute;
   bottom: 14px;
   left: 14px;
@@ -971,7 +971,7 @@ h2,
   border: 1px solid #ffffff24;
   border-radius: 4px;
 }
-.certificate-photo-label > svg {
+.achievement-photo-label > svg {
   flex-shrink: 0;
   color: var(--mint);
 }
@@ -1018,6 +1018,53 @@ h2,
   font-size: 11px;
   white-space: normal;
 }
+.achievement-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 28px 28px;
+}
+.achievement-gallery > p {
+  grid-column: 1 / -1;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.achievement-gallery > a {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  transition: border-color 0.2s;
+}
+.achievement-gallery > a:hover {
+  border-color: var(--mint);
+}
+.achievement-gallery figure {
+  margin: 0;
+}
+.achievement-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--bg);
+}
+.achievement-gallery figcaption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 7px;
+  font-size: 9px;
+  line-height: 1.8;
+  color: #c3d1cd;
+  padding: 10px;
+}
+.achievement-gallery figcaption > svg {
+  flex-shrink: 0;
+  color: var(--mint);
+  margin-top: 2px;
+}
 @media (max-width: 760px) {
   .achievement-grid {
     grid-template-columns: 1fr;
@@ -1025,6 +1072,10 @@ h2,
   }
   .achievement-copy {
     padding: 24px 20px;
+  }
+  .achievement-gallery {
+    padding: 0 20px 24px;
+    gap: 10px;
   }
   .achievement-copy h3 {
     font-size: 21px;
