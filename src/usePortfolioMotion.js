@@ -11,27 +11,37 @@ export default function usePortfolioMotion(pathname) {
     if (preference.matches || visited.current.has(pathname)) return;
     visited.current.add(pathname);
 
+    let active = true;
     const animations = new Set();
-    const enter = (element, distance = 16, duration = 500, delay = 0) => {
-      if (!element || preference.matches || !element.animate) return;
+    const enter = (element, distance = 32, duration = 700, delay = 0) => {
+      if (!active || !element || preference.matches || !element.animate) return;
       const animation = element.animate(
         [
-          { opacity: 0.35, transform: `translateY(${distance}px)` },
+          { opacity: 0, transform: `translateY(${distance}px)` },
           { opacity: 1, transform: "translateY(0)" },
         ],
         { duration, delay, easing: easeOut, fill: "backwards" },
       );
       animations.add(animation);
       animation.onfinish = () => animations.delete(animation);
+      return animation;
     };
 
-    // Title leads; portrait and supporting copy overlap it as one short wave.
+    // Let the real font and portrait arrive before playing the entrance.
     const hero = document.querySelector(".hero");
     if (hero) {
-      enter(hero.querySelector("h1"), 24, 650);
-      enter(hero.querySelector(".hero-portrait"), 16, 600, 60);
-      enter(hero.querySelector(".hero-copy > p"), 12, 500, 100);
-      enter(hero.querySelector(".hero-actions"), 8, 450, 150);
+      const portrait = hero.querySelector("img");
+      const entrance = [
+        enter(hero.querySelector("h1"), 48, 900),
+        enter(hero.querySelector(".hero-portrait"), 36, 850, 90),
+        enter(hero.querySelector(".hero-copy > p"), 24, 700, 170),
+        enter(hero.querySelector(".hero-actions"), 16, 600, 230),
+      ];
+      entrance.forEach((animation) => animation?.pause());
+      Promise.allSettled([document.fonts.ready, portrait?.decode()]).then(() => {
+        if (active && !preference.matches)
+          entrance.forEach((animation) => animation?.play());
+      });
     }
 
     const observer = new IntersectionObserver(
@@ -57,6 +67,7 @@ export default function usePortfolioMotion(pathname) {
     // Keyboard navigation never waits on a decorative entrance.
     const onKeyDown = (event) => {
       if (event.key === "Tab") {
+        active = false;
         observer.disconnect();
         settle();
       }
@@ -64,6 +75,7 @@ export default function usePortfolioMotion(pathname) {
     preference.addEventListener("change", settle);
     document.addEventListener("keydown", onKeyDown);
     return () => {
+      active = false;
       observer.disconnect();
       settle();
       preference.removeEventListener("change", settle);
