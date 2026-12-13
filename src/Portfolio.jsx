@@ -8,11 +8,14 @@ import {
   Code2,
   Database,
   Facebook,
+  GitBranch,
   Github,
   MapPin,
   MessageCircle,
+  Package,
   Smartphone,
   X,
+  Zap,
 } from "lucide-react";
 import profile from "./assets/john-lee.jpg";
 import appHome from "./assets/diskartech-home.jpg";
@@ -29,7 +32,6 @@ const technologies = [
   "MySQL",
   "JavaScript",
   "Tailwind CSS",
-  "Git & GitHub",
 ];
 
 function Eyebrow({ children, number }) {
@@ -286,6 +288,38 @@ function Work({ preview = false }) {
 }
 
 function Skills() {
+  const tools = [
+    {
+      name: "VS Code",
+      description: "Code editing & debugging",
+      icon: <Code2 size={23} />,
+    },
+    {
+      name: "Git",
+      description: "Version control",
+      icon: <GitBranch size={23} />,
+    },
+    {
+      name: "GitHub",
+      description: "Repositories & collaboration",
+      icon: <Github size={23} />,
+    },
+    {
+      name: "Expo",
+      description: "Mobile development & previews",
+      icon: <Smartphone size={23} />,
+    },
+    {
+      name: "npm",
+      description: "Package management",
+      icon: <Package size={23} />,
+    },
+    {
+      name: "Vite",
+      description: "Web development & builds",
+      icon: <Zap size={23} />,
+    },
+  ];
   const services = [
     {
       icon: <Code2 size={27} strokeWidth={1.5} />,
@@ -337,12 +371,34 @@ function Skills() {
           ))}
         </div>
         <div className="toolkit">
-          <span>TOOLS I WORK WITH</span>
+          <span>TECHNOLOGIES I USE</span>
           <div>
             {technologies.map((tech) => (
               <span key={tech}>{tech}</span>
             ))}
           </div>
+        </div>
+        <div className="tools-section">
+          <div className="tools-heading">
+            <h3>Tools behind the work.</h3>
+            <p>
+              My setup for writing code, collaborating, and building web and
+              mobile apps.
+            </p>
+          </div>
+          <ul className="development-tools" aria-label="Development tools">
+            {tools.map((tool) => (
+              <li key={tool.name}>
+                <span className="tool-icon" aria-hidden="true">
+                  {tool.icon}
+                </span>
+                <div>
+                  <h4>{tool.name}</h4>
+                  <p>{tool.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
