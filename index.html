@@ -3,13 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mogol, John Lee</title>
-    <link rel="apple-touch-icon" sizes="180x180" href="/mogoljohnleeportfolio/assets/apple-touch-icon-Cgw9akxI.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/mogoljohnleeportfolio/assets/favicon-32x32-oehBqZd9.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/mogoljohnleeportfolio/assets/favicon-16x16-BR8GrkN3.png">
-    <link rel="manifest" href="/mogoljohnleeportfolio/assets/site-BwHFeIBa.webmanifest">  
-    <script type="module" crossorigin src="/mogoljohnleeportfolio/assets/index-VAj0PEk4.js"></script>
-    <link rel="stylesheet" crossorigin href="/mogoljohnleeportfolio/assets/index-BjbHgHX2.css">
+    <meta
+      name="description"
+      content="John Lee Mogol is a web and mobile developer based in Oriental Mindoro, Philippines. Explore React Native, Laravel, and web development projects."
+    />
+    <meta name="theme-color" content="#10171f" />
+    <meta
+      property="og:title"
+      content="John Lee Mogol — Web & Mobile Developer"
+    />
+    <meta
+      property="og:description"
+      content="Thoughtful websites and mobile apps that solve everyday problems. Explore my projects and let's connect."
+    />
+    <meta property="og:type" content="website" />
+    <title>John Lee Mogol — Web & Mobile Developer</title>
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/mogoljohnleeportfolio/assets/apple-touch-icon-Cgw9akxI.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/mogoljohnleeportfolio/assets/favicon-32x32-oehBqZd9.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/mogoljohnleeportfolio/assets/favicon-16x16-BR8GrkN3.png"
+    />
+    <script>
+      const redirect = sessionStorage.getItem("portfolio-redirect");
+      if (redirect) {
+        sessionStorage.removeItem("portfolio-redirect");
+        if (redirect.startsWith("/mogoljohnleeportfolio/"))
+          history.replaceState(null, "", redirect);
+      }
+    </script>
+    <script type="module" crossorigin src="/mogoljohnleeportfolio/assets/index-dfT6if5o.js"></script>
+    <link rel="stylesheet" crossorigin href="/mogoljohnleeportfolio/assets/index-jbJZ-C0s.css">
   </head>
   <body>
     <div id="root"></div>
