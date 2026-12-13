@@ -25,9 +25,9 @@ test("home renders its portrait and featured work without runtime errors", async
 
 test("project filters and accessible detail dialog work", async ({ page }) => {
   await page.goto("projects");
-  await expect(page.locator(".project-card")).toHaveCount(5);
-  await page.getByRole("button", { name: "Mobile", exact: true }).click();
   await expect(page.locator(".project-card")).toHaveCount(2);
+  await page.getByRole("button", { name: "Mobile", exact: true }).click();
+  await expect(page.locator(".project-card")).toHaveCount(1);
   await page
     .getByRole("button", { name: "View DiskarTech details", exact: true })
     .click();
@@ -38,9 +38,9 @@ test("project filters and accessible detail dialog work", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: "Web", exact: true }).click();
-  await expect(page.locator(".project-card")).toHaveCount(3);
-  await page.getByRole("button", { name: /All work/ }).click();
-  await expect(page.locator(".project-card")).toHaveCount(5);
+  await expect(page.locator(".project-card")).toHaveCount(1);
+  await page.getByRole("button", { name: /All projects/ }).click();
+  await expect(page.locator(".project-card")).toHaveCount(2);
 });
 
 test("mobile menu navigates and closes after selecting a page", async ({
@@ -50,7 +50,7 @@ test("mobile menu navigates and closes after selecting a page", async ({
   await page.goto("./");
   await page.getByRole("button", { name: "Open menu" }).click();
   await expect(page.getByRole("navigation")).toBeVisible();
-  await page.getByRole("link", { name: "Work", exact: true }).click();
+  await page.getByRole("link", { name: "Projects", exact: true }).click();
   await expect(page).toHaveURL(/\/projects$/);
   await expect(page.getByRole("navigation")).toBeHidden();
   await expect(page.getByRole("button", { name: "Open menu" })).toHaveAttribute(

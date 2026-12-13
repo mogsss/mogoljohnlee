@@ -1,7 +1,3 @@
-﻿import ordering from "./assets/orderingsystem.png";
-import tasks from "./assets/mogstask.png";
-import midterm from "./assets/midterm.png";
-
 export const projects = [
   {
     id: "diskartech",
@@ -40,59 +36,5 @@ export const projects = [
       "Student and employer account management",
     ],
     visual: "api",
-  },
-  {
-    id: "ordering",
-    title: "Ordering System",
-    category: "Web",
-    label: "WEB APPLICATION",
-    year: "Earlier work",
-    description:
-      "A focused ordering interface for everyday small business operations.",
-    tech: ["Laravel", "Tailwind CSS"],
-    image: ordering,
-    detail:
-      "An earlier web project exploring how a clear ordering interface can support small business operations.",
-    features: [
-      "Order management interface",
-      "Responsive page layouts",
-      "Business workflow exploration",
-    ],
-  },
-  {
-    id: "mogstask",
-    title: "MogsTask",
-    category: "Mobile",
-    label: "MOBILE · PRODUCTIVITY",
-    year: "Earlier work",
-    description:
-      "A simple mobile experience for keeping daily tasks and schedules organized.",
-    tech: ["React Native", "JavaScript"],
-    image: tasks,
-    detail:
-      "A mobile productivity project focused on organizing everyday tasks through a straightforward interface.",
-    features: [
-      "Daily task organization",
-      "Mobile interface design",
-      "Schedule management",
-    ],
-  },
-  {
-    id: "midterm",
-    title: "Web Development Study",
-    category: "Web",
-    label: "WEB · ACADEMIC PROJECT",
-    year: "Earlier work",
-    description:
-      "Putting core web development and database concepts into practice.",
-    tech: ["PHP", "MySQL", "Bootstrap"],
-    image: midterm,
-    detail:
-      "An academic project applying foundational web development skills, database concepts, and basic backend logic.",
-    features: [
-      "PHP fundamentals",
-      "Relational database concepts",
-      "Responsive Bootstrap layouts",
-    ],
   },
 ];

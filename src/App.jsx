@@ -41,7 +41,7 @@ function Site() {
     window.scrollTo({ top: 0, behavior: "instant" });
     const titles = {
       "/": "Web & Mobile Developer",
-      "/projects": "Selected Work",
+      "/projects": "Projects",
       "/about": "About",
       "/contact": "Let’s Talk",
     };
@@ -95,7 +95,7 @@ function Site() {
           >
             {[
               ["/", "Home"],
-              ["/projects", "Work"],
+              ["/projects", "Projects"],
               ["/about", "About"],
             ].map(([to, label]) => (
               <NavLink key={to} to={to} end onClick={() => setMenuOpen(false)}>

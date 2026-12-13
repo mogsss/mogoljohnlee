@@ -28,7 +28,9 @@ Browser tests run against the production preview server. Windows uses installed 
 - `src/index.css`: responsive layout and design tokens.
 - `src/assets/john-lee.jpg`: optimized original profile photograph.
 
-DiskarTech frontend and backend are featured as the latest work verified in December 2026. Earlier projects retain their original previews. Contact links open the existing Facebook profile or GitHub profile.
+The project showcase focuses on the DiskarTech mobile frontend and Laravel API, with direct repository links. Contact links open the existing Facebook profile or GitHub profile.
+
+Technology logos are served locally from `src/assets/tech`, sourced from [Devicon](https://github.com/devicons/devicon). Its MIT license is preserved in `src/assets/tech/DEVICON-LICENSE.txt`. React Native uses the shared React atom logo alongside its label.
 
 ## Publish
 

@@ -22,6 +22,7 @@ import profile from "./assets/john-lee.jpg";
 import appHome from "./assets/diskartech-home.jpg";
 import schedule from "./assets/diskartech-schedule.png";
 import { projects } from "./projects";
+import TechnologyIcon from "./TechnologyIcon";
 import aiCertificate from "./assets/ai-innovation-certificates.jpg";
 import hack4govCertificate from "./assets/hack4gov-certificate.jpg";
 import aiAwardPhoto from "./assets/ai-innovation-second-place.jpg";
@@ -174,7 +175,10 @@ function ProjectDialog({ project, onClose }) {
         </ul>
         <div className="tags">
           {project.tech.map((tech) => (
-            <span key={tech}>{tech}</span>
+            <span key={tech}>
+              <TechnologyIcon name={tech} />
+              {tech}
+            </span>
           ))}
         </div>
         {project.github ? (
@@ -197,20 +201,20 @@ function ProjectDialog({ project, onClose }) {
   );
 }
 
-function Work({ preview = false }) {
-  const [filter, setFilter] = useState("All work");
+function ProjectSection({ preview = false }) {
+  const [filter, setFilter] = useState("All projects");
   const [selected, setSelected] = useState(null);
   const visible = preview
     ? projects.slice(0, 2)
     : projects.filter(
-        (project) => filter === "All work" || project.category === filter,
+        (project) => filter === "All projects" || project.category === filter,
       );
   return (
     <section className="work-section section-pad" id="work">
       <div className="container">
         <div className="section-heading">
           <div>
-            <Eyebrow number="01">SELECTED WORK</Eyebrow>
+            <Eyebrow number="01">SELECTED PROJECTS</Eyebrow>
             <h2>
               Ideas turned into
               <br />
@@ -230,7 +234,7 @@ function Work({ preview = false }) {
         </div>
         {!preview && (
           <div className="filter-bar" aria-label="Filter projects">
-            {["All work", "Mobile", "Web"].map((item) => (
+            {["All projects", "Mobile", "Web"].map((item) => (
               <button
                 key={item}
                 className={filter === item ? "filter active" : "filter"}
@@ -238,7 +242,7 @@ function Work({ preview = false }) {
                 aria-pressed={filter === item}
               >
                 {item}
-                {item === "All work" && <span>{projects.length}</span>}
+                {item === "All projects" && <span>{projects.length}</span>}
               </button>
             ))}
           </div>
@@ -280,7 +284,10 @@ function Work({ preview = false }) {
               <p>{project.description}</p>
               <div className="tags">
                 {project.tech.map((tech) => (
-                  <span key={tech}>{tech}</span>
+                  <span key={tech}>
+                    <TechnologyIcon name={tech} />
+                    {tech}
+                  </span>
                 ))}
               </div>
             </article>
@@ -314,7 +321,7 @@ function Skills() {
     {
       name: "Expo",
       description: "Mobile development & previews",
-      icon: <Smartphone size={23} />,
+      icon: <TechnologyIcon name="Expo" />,
     },
     {
       name: "npm",
@@ -381,7 +388,10 @@ function Skills() {
           <span>TECHNOLOGIES I USE</span>
           <div>
             {technologies.map((tech) => (
-              <span key={tech}>{tech}</span>
+              <span key={tech}>
+                <TechnologyIcon name={tech} />
+                {tech}
+              </span>
             ))}
           </div>
         </div>
@@ -811,7 +821,7 @@ export function Home() {
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" to="/projects">
-              Explore my work <ArrowUpRight size={19} />
+              Explore projects <ArrowUpRight size={19} />
             </Link>
             <Link className="button button-text" to="/contact">
               Let’s connect <ArrowRight size={18} />
@@ -877,13 +887,13 @@ export function Home() {
           <span>BUILT WITH A LITTLE CURIOSITY &</span>
           {["React", "React Native", "Laravel", "MySQL"].map((tech) => (
             <span key={tech}>
-              <span className="stack-star">✳</span>
+              <TechnologyIcon name={tech} />
               {tech}
             </span>
           ))}
         </div>
       </div>
-      <Work preview />
+      <ProjectSection preview />
       <Skills />
       <AboutSection />
       <ContactSection />
@@ -899,11 +909,11 @@ export function Projects() {
           Built to be <span>useful.</span>
         </h1>
         <p>
-          Recent projects and earlier experiments. Every build is a chance to
-          solve a problem and learn something new.
+          Selected mobile and backend projects built around real-world needs.
+          Every build is a chance to solve a problem and learn something new.
         </p>
       </div>
-      <Work />
+      <ProjectSection />
       <ContactSection />
     </>
   );
