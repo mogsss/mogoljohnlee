@@ -8,15 +8,7 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
-import {
-  ArrowUpRight,
-  Github,
-  Menu,
-  MessageCircle,
-  Moon,
-  Sun,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, Github, MessageCircle, Moon, Sun } from "lucide-react";
 import { Home, About, Projects, Contact, NotFound } from "./Portfolio";
 import usePortfolioMotion from "./usePortfolioMotion";
 
@@ -29,6 +21,10 @@ function Site() {
   const themeRevision = useRef(0);
   const intendedTheme = useRef(theme);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileNavigation, setMobileNavigation] = useState(
+    () => window.matchMedia("(max-width: 900px)").matches,
+  );
+  const [navInstant, setNavInstant] = useState(false);
   const menuButton = useRef(null);
   const { pathname, hash } = useLocation();
   usePortfolioMotion(pathname);
@@ -123,6 +119,7 @@ function Site() {
   useEffect(() => {
     const tablet = window.matchMedia("(max-width: 900px)");
     const closeOnDesktop = () => {
+      setMobileNavigation(tablet.matches);
       if (!tablet.matches) setMenuOpen(false);
     };
     tablet.addEventListener("change", closeOnDesktop);
@@ -133,6 +130,7 @@ function Site() {
     if (!menuOpen) return;
     const closeOnEscape = (event) => {
       if (event.key === "Escape") {
+        setNavInstant(true);
         setMenuOpen(false);
         menuButton.current?.focus();
       }
@@ -161,7 +159,7 @@ function Site() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="site-header">
+      <header className="site-header" data-nav-instant={navInstant}>
         <div className="container header-inner">
           <Link
             className="brand"
@@ -196,26 +194,43 @@ function Site() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               aria-controls="navigation"
-              onClick={() => setMenuOpen(!menuOpen)}
+              onClick={(event) => {
+                setNavInstant(event.detail === 0);
+                setMenuOpen((open) => !open);
+              }}
             >
-              {menuOpen ? (
-                <X size={28} aria-hidden="true" />
-              ) : (
-                <Menu size={28} aria-hidden="true" />
-              )}
+              <svg
+                className="menu-glyph"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path className="menu-line-top" d="M4 12h16" />
+                <path className="menu-line-middle" d="M4 12h16" />
+                <path className="menu-line-bottom" d="M4 12h16" />
+              </svg>
             </button>
           </div>
           <nav
             id="navigation"
             className={menuOpen ? "navigation is-open" : "navigation"}
             aria-label="Main navigation"
+            inert={mobileNavigation && !menuOpen}
+            onClickCapture={(event) => setNavInstant(event.detail === 0)}
             onBlur={(event) => {
               if (
                 !event.currentTarget.contains(event.relatedTarget) &&
                 event.relatedTarget !== menuButton.current &&
                 !event.relatedTarget?.classList?.contains("navigation-backdrop")
-              )
+              ) {
+                setNavInstant(true);
                 setMenuOpen(false);
+              }
             }}
           >
             {[
@@ -240,18 +255,19 @@ function Site() {
           </nav>
         </div>
       </header>
-      {menuOpen && (
-        <button
-          type="button"
-          className="navigation-backdrop"
-          aria-label="Close navigation menu"
-          tabIndex={-1}
-          onClick={() => {
-            setMenuOpen(false);
-            menuButton.current?.focus();
-          }}
-        />
-      )}
+      <button
+        type="button"
+        className={`navigation-backdrop${menuOpen ? " is-open" : ""}`}
+        data-nav-instant={navInstant}
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+        aria-label="Close navigation menu"
+        tabIndex={-1}
+        onClick={() => {
+          setMenuOpen(false);
+          menuButton.current?.focus();
+        }}
+      />
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />

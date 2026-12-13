@@ -1,6 +1,58 @@
 import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 
+test("mobile navigation motion reverses cleanly and closed links stay inert", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("contact");
+  const button = page.locator(".menu-toggle");
+  const nav = page.locator("#navigation");
+  await expect(nav).toHaveAttribute("inert", "");
+  await button.click();
+  await expect(nav).not.toHaveAttribute("inert", "");
+  await expect(nav).toHaveCSS("transition-duration", "0.16s, 0.22s, 0s");
+  await button.click();
+  await expect(nav).toHaveAttribute("inert", "");
+  await button.click();
+  await expect(nav).toHaveCSS("opacity", "1");
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await page.screenshot({
+    path: "test-results/animated-navigation-mobile.png",
+  });
+  await page.keyboard.press("Escape");
+  await expect(nav).toBeHidden();
+  await expect(nav).toHaveCSS("transition-duration", "0s");
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(nav).toHaveCSS("transition-duration", "0s");
+  await expect(nav).toHaveCSS("opacity", "1");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(nav).toBeVisible();
+  await expect(nav).not.toHaveAttribute("inert", "");
+});
+
+test("navigation respects reduced motion without delayed hiding", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("contact");
+  const button = page.locator(".menu-toggle");
+  await button.click();
+  await expect(page.locator("#navigation")).toHaveCSS(
+    "transition-duration",
+    "0s",
+  );
+  await button.click();
+  await expect(page.locator("#navigation")).toBeHidden();
+  await expect(page.locator(".navigation-backdrop")).toHaveCSS(
+    "transition-delay",
+    "0s",
+  );
+});
+
 for (const width of [390, 1440]) {
   test(`theme reveal starts at its button and handles rapid clicks at ${width}px`, async ({
     page,
@@ -299,7 +351,7 @@ test("navigation stays consistent across breakpoint changes and marks Contact ac
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(page.getByRole("navigation")).toBeVisible();
-  await expect(page.locator(".navigation-backdrop")).toHaveCount(0);
+  await expect(page.locator(".navigation-backdrop")).toBeHidden();
   await expect(page.locator(".menu-toggle")).toHaveAttribute(
     "aria-expanded",
     "false",
