@@ -54,6 +54,9 @@
 .theme-toggle:hover {
   border-color: var(--mint);
 }
+.header-controls .icon-button {
+  border: 0;
+}
 .portrait-name,
 .preview-arrow,
 .achievement-photo-label {

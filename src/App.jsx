@@ -125,9 +125,9 @@ function Site() {
               onClick={toggleTheme}
             >
               {theme === "dark" ? (
-                <Sun size={20} aria-hidden="true" />
+                <Sun size={25} aria-hidden="true" />
               ) : (
-                <Moon size={20} aria-hidden="true" />
+                <Moon size={25} aria-hidden="true" />
               )}
             </button>
             <button
@@ -140,9 +140,9 @@ function Site() {
               onClick={() => setMenuOpen(!menuOpen)}
             >
               {menuOpen ? (
-                <X aria-hidden="true" />
+                <X size={28} aria-hidden="true" />
               ) : (
-                <Menu aria-hidden="true" />
+                <Menu size={28} aria-hidden="true" />
               )}
             </button>
           </div>
