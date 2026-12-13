@@ -1,12 +1,39 @@
-# React + Vite
+﻿# John Lee Mogol — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive React portfolio with a navy and mint theme, original profile photography, selected web and mobile work, project filters, and accessible project dialogs.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```sh
+npm ci
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Open `http://localhost:5173/mogoljohnleeportfolio/`. In PowerShell with script execution disabled, use `npm.cmd` instead of `npm`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Validate
+
+```sh
+npm run lint
+npm run build
+npm test
+```
+
+Browser tests run against the production preview server. Windows uses installed Microsoft Edge. Elsewhere, install Chromium with `npx playwright install chromium`. Override the browser channel with `PLAYWRIGHT_BROWSER_CHANNEL` if needed.
+
+## Content
+
+- `src/Portfolio.jsx`: home, about, work, contact, and shared sections.
+- `src/projects.js`: curated project descriptions, technology tags, and repository links.
+- `src/index.css`: responsive layout and design tokens.
+- `src/assets/john-lee.jpg`: optimized original profile photograph.
+
+DiskarTech frontend and backend are featured as the latest work verified in December 2026. Earlier projects retain their original previews. Contact links open the existing Facebook profile or GitHub profile.
+
+## Publish
+
+```sh
+npm run deploy
+```
+
+The deployment script builds the site and publishes `dist` to the `gh-pages` branch. GitHub Pages serves it at `https://mogsss.github.io/mogoljohnleeportfolio/`. The Vite base path and BrowserRouter basename match this repository. `public/404.html` restores direct page URLs through a same-origin redirect.

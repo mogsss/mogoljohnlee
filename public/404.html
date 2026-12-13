@@ -1,11 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
-    <meta charset="utf-8">
+    <meta charset="utf-8" />
     <title>Redirecting to Home...</title>
     <script>
-      // Simple redirect to home page for GitHub Pages SPA
-      window.location.href = '/mogoljohnleeportfolio/';
+      sessionStorage.setItem(
+        "portfolio-redirect",
+        location.pathname + location.search + location.hash,
+      );
+      location.replace("/mogoljohnleeportfolio/");
     </script>
   </head>
   <body>

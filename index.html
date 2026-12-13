@@ -3,11 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mogol, John Lee</title>
-    <link rel="apple-touch-icon" sizes="180x180" href="/src/assets/favicon_io/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/src/assets/favicon_io/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/src/assets/favicon_io/favicon-16x16.png">
-    <link rel="manifest" href="/src/assets/favicon_io/site.webmanifest">  
+    <meta
+      name="description"
+      content="John Lee Mogol is a web and mobile developer based in Oriental Mindoro, Philippines. Explore React Native, Laravel, and web development projects."
+    />
+    <meta name="theme-color" content="#10171f" />
+    <meta
+      property="og:title"
+      content="John Lee Mogol — Web & Mobile Developer"
+    />
+    <meta
+      property="og:description"
+      content="Thoughtful websites and mobile apps that solve everyday problems. Explore my projects and let's connect."
+    />
+    <meta property="og:type" content="website" />
+    <title>John Lee Mogol — Web & Mobile Developer</title>
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/src/assets/favicon_io/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/src/assets/favicon_io/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/src/assets/favicon_io/favicon-16x16.png"
+    />
+    <script>
+      const redirect = sessionStorage.getItem("portfolio-redirect");
+      if (redirect) {
+        sessionStorage.removeItem("portfolio-redirect");
+        if (redirect.startsWith("/mogoljohnleeportfolio/"))
+          history.replaceState(null, "", redirect);
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,0 +1,614 @@
+﻿import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Code2,
+  Database,
+  Facebook,
+  Github,
+  MapPin,
+  MessageCircle,
+  Smartphone,
+  X,
+} from "lucide-react";
+import profile from "./assets/john-lee.jpg";
+import appHome from "./assets/diskartech-home.jpg";
+import schedule from "./assets/diskartech-schedule.png";
+import { projects } from "./projects";
+
+const github = "https://github.com/mogsss";
+const facebook = "https://www.facebook.com/mogstechjohnlee";
+const technologies = [
+  "React",
+  "React Native",
+  "Laravel",
+  "PHP",
+  "MySQL",
+  "JavaScript",
+  "Tailwind CSS",
+  "Git & GitHub",
+];
+
+function Eyebrow({ children, number }) {
+  return (
+    <p className="eyebrow">
+      {number && <span className="section-number">{number} /</span>}
+      {children}
+    </p>
+  );
+}
+
+function ProjectVisual({ project }) {
+  if (project.visual === "phones")
+    return (
+      <div className="project-visual phone-visual">
+        <span className="visual-wordmark">
+          DiskarTech<span>.</span>
+        </span>
+        <span className="visual-caption">SMART JOBS. REAL POSSIBILITIES.</span>
+        <div className="phone phone-one">
+          <img
+            src={appHome}
+            alt="DiskarTech employer dashboard showing job posts and applicants"
+            loading="lazy"
+          />
+        </div>
+        <div className="phone phone-two">
+          <img
+            src={schedule}
+            alt="DiskarTech student weekly availability interface"
+            loading="lazy"
+          />
+        </div>
+        <span className="visual-label">DESIGNED FOR WORKING STUDENTS ↗</span>
+      </div>
+    );
+  if (project.visual === "api")
+    return (
+      <div className="project-visual api-visual">
+        <div className="api-window">
+          <div className="window-bar">
+            <span />
+            <span />
+            <span />
+            <small>diskartech / routes / api.php</small>
+          </div>
+          <div className="code-body">
+            <p className="code-comment">
+              // The foundation behind the experience
+            </p>
+            <p>
+              <span>Route</span>::middleware(<em>'auth:sanctum'</em>)
+            </p>
+            <p className="code-indent">→ group(function () {"{"}</p>
+            <br />
+            <p className="code-indent">
+              <span>GET</span> <em>/student/profile</em>
+            </p>
+            <p className="code-indent">
+              <span>GET</span> <em>/student/applications</em>
+            </p>
+            <p className="code-indent">
+              <span>POST</span> <em>/jobs</em>
+            </p>
+            <p className="code-indent">
+              <span>GET</span> <em>/employer/applicants</em>
+            </p>
+            <br />
+            <p>{"});"}</p>
+            <div className="api-status">
+              <span className="status-dot" /> LARAVEL + MYSQL{" "}
+              <Database size={18} />
+            </div>
+          </div>
+        </div>
+        <span className="visual-label">STRUCTURED. CONNECTED. PURPOSEFUL.</span>
+      </div>
+    );
+  return (
+    <div className={`project-visual screenshot-visual ${project.id}`}>
+      <img
+        src={project.image}
+        alt={`${project.title} interface preview`}
+        loading="lazy"
+      />
+    </div>
+  );
+}
+
+function ProjectDialog({ project, onClose }) {
+  const dialog = useRef(null);
+  useEffect(() => {
+    const element = dialog.current;
+    element.showModal();
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      element.close();
+      document.body.style.overflow = oldOverflow;
+    };
+  }, []);
+  return (
+    <dialog
+      ref={dialog}
+      className="project-dialog"
+      aria-labelledby="project-dialog-title"
+      onCancel={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="dialog-content">
+        <button
+          className="icon-button dialog-close"
+          onClick={onClose}
+          aria-label="Close project details"
+        >
+          <X />
+        </button>
+        <Eyebrow>{project.label}</Eyebrow>
+        <h2 id="project-dialog-title">
+          {project.title}
+          <span>.</span>
+        </h2>
+        <p>{project.detail}</p>
+        <ul className="feature-list">
+          {project.features.map((feature) => (
+            <li key={feature}>
+              <Check size={17} />
+              {feature}
+            </li>
+          ))}
+        </ul>
+        <div className="tags">
+          {project.tech.map((tech) => (
+            <span key={tech}>{tech}</span>
+          ))}
+        </div>
+        {project.github ? (
+          <a
+            className="button button-primary"
+            href={project.github}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Explore repository <Github size={18} />
+          </a>
+        ) : (
+          <p className="project-note">
+            An earlier learning project. Preview shown from the original
+            portfolio.
+          </p>
+        )}
+      </div>
+    </dialog>
+  );
+}
+
+function Work({ preview = false }) {
+  const [filter, setFilter] = useState("All work");
+  const [selected, setSelected] = useState(null);
+  const visible = preview
+    ? projects.slice(0, 2)
+    : projects.filter(
+        (project) => filter === "All work" || project.category === filter,
+      );
+  return (
+    <section className="work-section section-pad" id="work">
+      <div className="container">
+        <div className="section-heading">
+          <div>
+            <Eyebrow number="01">SELECTED WORK</Eyebrow>
+            <h2>
+              Ideas turned into
+              <br />
+              <span className="muted-heading">real experiences.</span>
+            </h2>
+          </div>
+          {preview ? (
+            <Link className="text-link" to="/projects">
+              Explore all projects <ArrowUpRight size={19} />
+            </Link>
+          ) : (
+            <p className="section-description">
+              A collection of mobile apps, web experiences, and the systems that
+              bring them to life.
+            </p>
+          )}
+        </div>
+        {!preview && (
+          <div className="filter-bar" aria-label="Filter projects">
+            {["All work", "Mobile", "Web"].map((item) => (
+              <button
+                key={item}
+                className={filter === item ? "filter active" : "filter"}
+                onClick={() => setFilter(item)}
+                aria-pressed={filter === item}
+              >
+                {item}
+                {item === "All work" && <span>{projects.length}</span>}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="project-grid">
+          {visible.map((project) => (
+            <article className="project-card" key={project.id}>
+              <button
+                className="project-preview"
+                onClick={() => setSelected(project)}
+                aria-label={`View ${project.title} details`}
+              >
+                <ProjectVisual project={project} />
+                <span className="preview-arrow">
+                  <ArrowUpRight size={22} />
+                </span>
+              </button>
+              <div className="project-meta">
+                <span>{project.label}</span>
+                <span>{project.year}</span>
+              </div>
+              <div className="project-title-row">
+                <h3>
+                  <button onClick={() => setSelected(project)}>
+                    {project.title}
+                  </button>
+                </h3>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${project.title} on GitHub`}
+                  >
+                    <Github size={21} />
+                  </a>
+                )}
+              </div>
+              <p>{project.description}</p>
+              <div className="tags">
+                {project.tech.map((tech) => (
+                  <span key={tech}>{tech}</span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+        {selected && (
+          <ProjectDialog project={selected} onClose={() => setSelected(null)} />
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  const services = [
+    {
+      icon: <Code2 size={27} strokeWidth={1.5} />,
+      title: "Web development",
+      text: "Responsive websites and practical web applications, from the interface to the database.",
+      stack: "REACT / LARAVEL / TAILWIND CSS",
+    },
+    {
+      icon: <Smartphone size={27} strokeWidth={1.5} />,
+      title: "Mobile experiences",
+      text: "Thoughtful mobile interfaces that make everyday workflows feel straightforward.",
+      stack: "REACT NATIVE / EXPO",
+    },
+    {
+      icon: <Database size={27} strokeWidth={1.5} />,
+      title: "Backend & data",
+      text: "APIs and relational databases that connect the moving parts of an application.",
+      stack: "PHP / MYSQL / REST APIS",
+    },
+  ];
+  return (
+    <section className="skills-section section-pad">
+      <div className="container">
+        <div className="section-heading">
+          <div>
+            <Eyebrow number="02">WHAT I BRING</Eyebrow>
+            <h2>
+              A practical toolkit.
+              <br />
+              <span className="muted-heading">A thoughtful approach.</span>
+            </h2>
+          </div>
+          <p className="section-description">
+            I work across the stack to connect good design with useful
+            functionality.
+          </p>
+        </div>
+        <div className="service-grid">
+          {services.map(({ icon, title, text, stack }, index) => (
+            <article className="service" key={title}>
+              <div className="service-top">
+                {icon}
+                <span>0{index + 1}</span>
+              </div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <small>{stack}</small>
+            </article>
+          ))}
+        </div>
+        <div className="toolkit">
+          <span>TOOLS I WORK WITH</span>
+          <div>
+            {technologies.map((tech) => (
+              <span key={tech}>{tech}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AboutSection({ full = false }) {
+  const Heading = full ? "h1" : "h2";
+  return (
+    <section className="about-section section-pad">
+      <div className="container about-grid">
+        <div className="about-photo">
+          <img
+            src={profile}
+            alt="John Lee Mogol at a computer workstation"
+            loading="lazy"
+          />
+          <div className="photo-caption">
+            <MapPin size={15} /> Oriental Mindoro, Philippines
+          </div>
+        </div>
+        <div className="about-copy">
+          <Eyebrow number="03">THE PERSON BEHIND THE CODE</Eyebrow>
+          <Heading className="about-heading">
+            Hi, I’m John Lee.
+            <br />
+            <span className="muted-heading">
+              Curious by nature.
+              <br />A builder at heart.
+            </span>
+          </Heading>
+          <p>
+            I’m an Information Technology student and developer based in
+            Oriental Mindoro, Philippines. I enjoy turning real-world problems
+            into useful web and mobile experiences.
+          </p>
+          <p>
+            My work in freelance telecom sales taught me to listen first,
+            understand what people need, and communicate clearly. I bring that
+            same mindset to every project I build.
+          </p>
+          {full ? (
+            <div className="education">
+              <span className="eyebrow">EDUCATION</span>
+              <h3>BS in Information Technology</h3>
+              <p>
+                Pinamalayan Maritime Foundation and Technological College Inc.
+              </p>
+            </div>
+          ) : (
+            <Link className="text-link" to="/about">
+              A little more about me <ArrowUpRight size={18} />
+            </Link>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactSection({ full = false }) {
+  const Heading = full ? "h1" : "h2";
+  return (
+    <section
+      className={`contact-section section-pad ${full ? "contact-full" : ""}`}
+    >
+      <div className="container">
+        <Eyebrow number="04">LET’S CONNECT</Eyebrow>
+        <div className="contact-grid">
+          <div>
+            <Heading className="contact-heading">
+              Have something
+              <br />
+              in mind<span>?</span>
+              <br />
+              <span className="muted-heading">Let’s build it.</span>
+            </Heading>
+            <p>
+              Have a project, an opportunity, or just a good idea?
+              <br />
+              I’d love to hear about it.
+            </p>
+            <a
+              className="button button-primary"
+              href={facebook}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Start a conversation <ArrowUpRight size={19} />
+            </a>
+          </div>
+          <div className="contact-links">
+            <a href={facebook} target="_blank" rel="noreferrer">
+              <span className="contact-icon">
+                <MessageCircle size={23} />
+              </span>
+              <span>
+                <small>LET’S TALK</small>
+                <strong>Connect on Facebook</strong>
+              </span>
+              <ArrowUpRight size={22} />
+            </a>
+            <a href={github} target="_blank" rel="noreferrer">
+              <span className="contact-icon">
+                <Github size={23} />
+              </span>
+              <span>
+                <small>EXPLORE THE CODE</small>
+                <strong>github.com/mogsss</strong>
+              </span>
+              <ArrowUpRight size={22} />
+            </a>
+            <div className="location-line">
+              <MapPin size={16} />
+              <span>
+                Based in the Philippines · Open to remote collaboration
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Home() {
+  return (
+    <>
+      <section className="hero container">
+        <div className="hero-copy">
+          <div className="intro-label">
+            <span className="status-dot" /> WEB & MOBILE DEVELOPER
+          </div>
+          <h1>
+            Building digital
+            <br />
+            experiences
+            <br />
+            with <span>purpose.</span>
+          </h1>
+          <p>
+            I’m John Lee Mogol. I turn ideas into thoughtful websites and mobile
+            apps that solve everyday problems.
+          </p>
+          <div className="hero-actions">
+            <Link className="button button-primary" to="/projects">
+              Explore my work <ArrowUpRight size={19} />
+            </Link>
+            <Link className="button button-text" to="/contact">
+              Let’s connect <ArrowRight size={18} />
+            </Link>
+          </div>
+          <div className="hero-social">
+            <span>FIND ME ON</span>
+            <a
+              href={github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="John Lee on GitHub"
+            >
+              <Github size={19} />
+            </a>
+            <a
+              href={facebook}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="John Lee on Facebook"
+            >
+              <Facebook size={19} />
+            </a>
+            <span className="hero-location">
+              <MapPin size={14} /> Philippines
+            </span>
+          </div>
+        </div>
+        <div className="hero-portrait">
+          <div className="portrait-top">
+            <span>MEET THE DEVELOPER</span>
+            <span>01 — JL</span>
+          </div>
+          <div className="portrait-frame">
+            <img
+              src={profile}
+              alt="John Lee Mogol smiling at a computer workstation"
+              fetchPriority="high"
+              width="1800"
+              height="1200"
+            />
+            <div className="portrait-overlay" />
+            <div className="portrait-name">
+              <span>JOHN LEE MOGOL</span>
+              <small>Code with intention. Build with care.</small>
+            </div>
+            <span className="portrait-mark">↗</span>
+          </div>
+          <div className="portrait-bottom">
+            <span>DEVELOPING IDEAS INTO SOMETHING REAL.</span>
+            <Code2 size={20} />
+          </div>
+        </div>
+        <div className="hero-bottom">
+          <a href="#work">
+            SCROLL TO EXPLORE <ArrowDown size={15} />
+          </a>
+          <span>THOUGHTFUL DESIGN. PURPOSEFUL DEVELOPMENT.</span>
+        </div>
+      </section>
+      <div className="stack-strip">
+        <div className="container">
+          <span>BUILT WITH A LITTLE CURIOSITY &</span>
+          {["React", "React Native", "Laravel", "MySQL"].map((tech) => (
+            <span key={tech}>
+              <span className="stack-star">✳</span>
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+      <Work preview />
+      <Skills />
+      <AboutSection />
+      <ContactSection />
+    </>
+  );
+}
+export function Projects() {
+  return (
+    <>
+      <div className="page-intro container">
+        <Eyebrow>THE PORTFOLIO</Eyebrow>
+        <h1>
+          Built to be <span>useful.</span>
+        </h1>
+        <p>
+          Recent projects and earlier experiments. Every build is a chance to
+          solve a problem and learn something new.
+        </p>
+      </div>
+      <Work />
+      <ContactSection />
+    </>
+  );
+}
+export function About() {
+  return (
+    <>
+      <AboutSection full />
+      <Skills />
+      <ContactSection />
+    </>
+  );
+}
+export function Contact() {
+  return <ContactSection full />;
+}
+export function NotFound() {
+  return (
+    <section className="not-found container">
+      <Eyebrow>404 / PAGE NOT FOUND</Eyebrow>
+      <h1>
+        A little off track<span>.</span>
+      </h1>
+      <p>Let’s get you back to the work.</p>
+      <Link className="button button-primary" to="/">
+        Back home <ArrowRight size={18} />
+      </Link>
+    </section>
+  );
+}
