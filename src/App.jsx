@@ -90,7 +90,7 @@ function Site() {
       "/": "Web & Mobile Developer",
       "/projects": "Projects",
       "/about": "About",
-      "/contact": "Let’s Talk bbay" ,
+      "/contact": "Let’s Talk" ,
     };
     document.title = `John Lee Mogol — ${titles[pathname] || "Page Not Found"}`;
   }, [pathname]);
@@ -175,7 +175,7 @@ function Site() {
               to="/contact"
               onClick={() => setMenuOpen(false)}
             >
-              Let’s talkr <ArrowUpRight size={16} />
+              Slide into DMs <ArrowUpRight size={16} />
             </NavLink>
           </nav>
         </div>
