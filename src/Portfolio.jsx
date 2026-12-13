@@ -886,6 +886,12 @@ export function Home() {
               width="1133"
               height="1388"
             />
+            <div className="portrait-badge">
+              <Code2 size={21} strokeWidth={1.7} aria-hidden="true" />
+              <span>
+                Ideas into code.<small>WEB & MOBILE DEVELOPMENT</small>
+              </span>
+            </div>
           </div>
           <div className="portrait-bottom">
             <span>DEVELOPING IDEAS INTO SOMETHING REAL.</span>
